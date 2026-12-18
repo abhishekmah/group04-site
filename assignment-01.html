@@ -1,0 +1,4570 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Assignment 01 | The Manager's Toolkit | Group 04</title>
+
+    <style>
+      :root {
+        --navy: #102a43;
+
+        --blue: #1976d2;
+
+        --teal: #0f766e;
+
+        --green: #15803d;
+
+        --orange: #c2410c;
+
+        --red: #b91c1c;
+
+        --purple: #6d28d9;
+
+        --bg: #f5f7fb;
+
+        --card: #fff;
+
+        --muted: #62748a;
+
+        --border: #dbe3ec;
+
+        --shadow: 0 8px 25px rgba(16, 42, 67, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+
+        background: var(--bg);
+
+        color: #172b4d;
+      }
+
+      header {
+        background: linear-gradient(135deg, #102a43, #1f5f8b);
+
+        color: #fff;
+
+        padding: 42px 6vw 36px;
+      }
+
+      .header-inner {
+        max-width: 1200px;
+
+        margin: auto;
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+
+        letter-spacing: 2px;
+
+        font-size: 0.78rem;
+
+        opacity: 0.85;
+
+        font-weight: 700;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+
+        line-height: 1.1;
+
+        margin: 10px 0;
+      }
+
+      .subtitle {
+        font-size: 1.15rem;
+
+        max-width: 850px;
+
+        opacity: 0.92;
+      }
+
+      nav {
+        position: sticky;
+
+        top: 0;
+
+        z-index: 10;
+
+        background: #fff;
+
+        border-bottom: 1px solid var(--border);
+
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+
+      .nav-inner {
+        max-width: 1200px;
+
+        margin: auto;
+
+        display: flex;
+
+        gap: 8px;
+
+        overflow: auto;
+
+        padding: 8px 12px;
+      }
+
+      nav a {
+        white-space: nowrap;
+
+        text-decoration: none;
+
+        color: #29445f;
+
+        padding: 9px 12px;
+
+        border-radius: 9px;
+
+        font-size: 0.9rem;
+
+        font-weight: 650;
+      }
+
+      nav a:hover {
+        background: #eaf2f9;
+
+        color: var(--blue);
+      }
+
+      main {
+        max-width: 1200px;
+
+        margin: auto;
+
+        padding: 30px 18px 70px;
+      }
+
+      section {
+        scroll-margin-top: 70px;
+
+        margin: 32px 0;
+      }
+
+      .hero-card,
+      .card {
+        background: var(--card);
+
+        border: 1px solid var(--border);
+
+        border-radius: 18px;
+
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card {
+        padding: 28px;
+      }
+
+      .card {
+        padding: 24px;
+
+        margin: 18px 0;
+      }
+
+      .grid {
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 18px;
+      }
+
+      .grid3 {
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 16px;
+      }
+
+      h2 {
+        color: var(--navy);
+
+        font-size: 2rem;
+
+        margin: 0 0 14px;
+      }
+
+      h3 {
+        color: var(--navy);
+
+        margin-top: 8px;
+      }
+
+      h4 {
+        margin-bottom: 6px;
+      }
+
+      .badge {
+        display: inline-block;
+
+        padding: 5px 10px;
+
+        border-radius: 999px;
+
+        background: #e8f1fa;
+
+        color: #155e9a;
+
+        font-size: 0.78rem;
+
+        font-weight: 800;
+      }
+
+      .framework-card {
+        padding: 22px;
+
+        border-radius: 16px;
+
+        border: 1px solid var(--border);
+
+        background: #fff;
+      }
+
+      .framework-card h3 {
+        margin: 8px 0 5px;
+      }
+
+      .icon {
+        font-size: 1.7rem;
+      }
+
+      table {
+        width: 100%;
+
+        border-collapse: collapse;
+
+        margin: 14px 0;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border);
+
+        padding: 12px;
+
+        text-align: left;
+
+        vertical-align: top;
+      }
+
+      th {
+        background: #edf4fa;
+
+        color: var(--navy);
+      }
+
+      .callout {
+        border-left: 5px solid var(--blue);
+
+        background: #f0f7ff;
+
+        padding: 16px 18px;
+
+        border-radius: 8px;
+
+        margin: 16px 0;
+      }
+
+      .warning {
+        border-left-color: var(--orange);
+
+        background: #fff7ed;
+      }
+
+      .success {
+        border-left-color: var(--green);
+
+        background: #effcf3;
+      }
+
+      .purple {
+        border-left-color: var(--purple);
+
+        background: #f5f3ff;
+      }
+
+      .quote {
+        font-size: 1.05rem;
+
+        font-weight: 700;
+
+        color: #173b59;
+      }
+
+      .diagram {
+        background: #0e2235;
+
+        color: #fff;
+
+        border-radius: 16px;
+
+        padding: 22px;
+
+        margin: 18px 0;
+
+        overflow: auto;
+      }
+
+      .diagram pre {
+        margin: 0;
+
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        line-height: 1.5;
+      }
+
+      .pill-row {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+
+        margin: 10px 0;
+      }
+
+      .pill {
+        padding: 7px 11px;
+
+        background: #eef2f7;
+
+        border-radius: 999px;
+
+        font-weight: 650;
+
+        font-size: 0.85rem;
+      }
+
+      .case {
+        background: #f8fbff;
+
+        border: 1px solid #cfe0f0;
+
+        padding: 20px;
+
+        border-radius: 12px;
+
+        margin: 15px 0;
+      }
+
+      .case h4 {
+        color: var(--navy);
+      }
+
+      button {
+        border: 0;
+
+        border-radius: 9px;
+
+        padding: 10px 14px;
+
+        background: var(--blue);
+
+        color: #fff;
+
+        font-weight: 750;
+
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: #e8eef5;
+
+        color: #193b58;
+      }
+
+      button:hover {
+        filter: brightness(0.96);
+      }
+
+      textarea,
+      input,
+      select {
+        width: 100%;
+
+        padding: 10px 12px;
+
+        border: 1px solid #cbd5e1;
+
+        border-radius: 8px;
+
+        font: inherit;
+
+        background: #fff;
+      }
+
+      textarea {
+        min-height: 90px;
+
+        resize: vertical;
+      }
+
+      .result {
+        display: none;
+
+        margin-top: 14px;
+
+        padding: 14px;
+
+        background: #f1f5f9;
+
+        border-radius: 10px;
+      }
+
+      .quiz-q {
+        border: 1px solid var(--border);
+
+        border-radius: 12px;
+
+        padding: 18px;
+
+        margin: 12px 0;
+      }
+
+      .option {
+        display: block;
+
+        margin: 8px 0;
+
+        padding: 8px;
+
+        border-radius: 7px;
+
+        background: #f8fafc;
+      }
+
+      .score {
+        font-size: 1.2rem;
+
+        font-weight: 800;
+
+        margin-top: 18px;
+      }
+
+      details {
+        border: 1px solid var(--border);
+
+        border-radius: 10px;
+
+        margin: 9px 0;
+
+        background: #fff;
+      }
+
+      summary {
+        cursor: pointer;
+
+        padding: 13px 15px;
+
+        font-weight: 750;
+      }
+
+      details > div {
+        padding: 0 15px 15px;
+      }
+
+      .small {
+        font-size: 0.86rem;
+
+        color: var(--muted);
+      }
+
+      footer {
+        background: #102a43;
+
+        color: #dce9f4;
+
+        padding: 30px 6vw;
+      }
+
+      footer .footer-inner {
+        max-width: 1200px;
+
+        margin: auto;
+      }
+
+      footer .small {
+        color: #b7c9d9;
+      }
+
+      .scorecard {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+      }
+
+      .score-cell {
+        padding: 14px;
+
+        border-radius: 12px;
+
+        background: #f8fafc;
+
+        border: 1px solid var(--border);
+      }
+
+      .maslow {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 5px;
+
+        margin: 18px auto;
+
+        max-width: 720px;
+      }
+
+      .level {
+        color: #fff;
+
+        text-align: center;
+
+        padding: 12px;
+
+        font-weight: 750;
+
+        border-radius: 8px;
+      }
+
+      .l1 {
+        width: 42%;
+
+        background: #15803d;
+      }
+
+      .l2 {
+        width: 52%;
+
+        background: #0f766e;
+      }
+
+      .l3 {
+        width: 62%;
+
+        background: #1976d2;
+      }
+
+      .l4 {
+        width: 72%;
+
+        background: #6d28d9;
+      }
+
+      .l5 {
+        width: 82%;
+
+        background: #c2410c;
+      }
+
+      .adoption {
+        display: grid;
+
+        grid-template-columns: repeat(5, 1fr);
+
+        gap: 6px;
+
+        margin: 18px 0;
+      }
+
+      .adopt {
+        padding: 14px 8px;
+
+        text-align: center;
+
+        border-radius: 10px;
+
+        background: #edf4fa;
+
+        font-weight: 700;
+      }
+
+      .chasm {
+        background: #fff0f0;
+
+        border: 2px dashed #e53e3e;
+      }
+
+      @media (max-width: 800px) {
+        .grid,
+        .grid3,
+        .scorecard {
+          grid-template-columns: 1fr;
+        }
+
+        .team-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .adoption {
+          grid-template-columns: 1fr;
+        }
+
+        .maslow .level {
+          width: 100%;
+        }
+
+        header {
+          padding-left: 20px;
+
+          padding-right: 20px;
+        }
+      }
+    </style>
+
+    <link rel="stylesheet" href="site.css" />
+
+    <style>
+      .site-bar {
+        position: relative;
+
+        z-index: 20;
+      }
+
+      .site-tabs {
+        position: static;
+      }
+    </style>
+
+    <style>
+      .sixsigma-app .app {
+        max-width: 1180px;
+        margin: auto;
+        padding: 18px;
+      }
+      .sixsigma-app .hero {
+        background: #111;
+        color: #fff;
+        border-radius: 20px;
+        padding: 28px;
+        margin-bottom: 16px;
+      }
+      .sixsigma-app .hero h1 {
+        font-size: 31px;
+        margin: 0 0 8px;
+      }
+      .sixsigma-app .hero p {
+        margin: 0;
+        color: #d9dde2;
+        max-width: 900px;
+      }
+      .sixsigma-app .nav {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding: 8px 0 12px;
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 5;
+      }
+      .sixsigma-app .nav button {
+        white-space: nowrap;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 9px;
+        padding: 10px 13px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .sixsigma-app .nav button.active {
+        background: var(--accent);
+        border-color: #c9a800;
+      }
+      .sixsigma-app .section {
+        display: none;
+      }
+      .sixsigma-app .section.active {
+        display: block;
+      }
+      .sixsigma-app .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 15px;
+      }
+      .sixsigma-app .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+      }
+      .sixsigma-app h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+      .sixsigma-app h3 {
+        margin: 14px 0 7px;
+      }
+      .sixsigma-app .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .sixsigma-app .pill {
+        display: inline-block;
+        background: #111;
+        color: #fff;
+        border-radius: 99px;
+        padding: 4px 9px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .sixsigma-app .big {
+        font-size: 34px;
+        font-weight: 900;
+      }
+      .sixsigma-app .metric {
+        font-size: 27px;
+        font-weight: 900;
+      }
+      .sixsigma-app .phaseflow {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin: 15px 0;
+      }
+      .sixsigma-app .phase {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 14px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .sixsigma-app .phase strong {
+        display: block;
+      }
+      .sixsigma-app .phase span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .sixsigma-app .phase.active {
+        background: var(--accent);
+        border-color: #c7a800;
+      }
+      .sixsigma-app .arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #777;
+        font-weight: 900;
+      }
+      .sixsigma-app .detail {
+        border-left: 5px solid var(--accent);
+        padding: 14px;
+        background: #fffdf0;
+        border-radius: 8px;
+      }
+      .sixsigma-app .reveal {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .sixsigma-app .mini {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        background: #fafafa;
+      }
+      .sixsigma-app .mini b {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .sixsigma-app table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+      }
+      .sixsigma-app th,
+      .sixsigma-app td {
+        border-bottom: 1px solid var(--line);
+        padding: 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .sixsigma-app th {
+        background: #f1f3f5;
+      }
+      .sixsigma-app button.action {
+        background: #111;
+        color: #fff;
+        border: 0;
+        border-radius: 9px;
+        padding: 11px 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .sixsigma-app button.secondary {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 10px 13px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .sixsigma-app input,
+      .sixsigma-app select,
+      .sixsigma-app textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #bfc6ce;
+        border-radius: 8px;
+        font: inherit;
+      }
+      .sixsigma-app textarea {
+        min-height: 105px;
+      }
+      .sixsigma-app .formgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 11px;
+      }
+      .sixsigma-app .field label {
+        font-size: 13px;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 5px;
+      }
+      .sixsigma-app .out {
+        margin-top: 12px;
+        background: #f1f3f5;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 14px;
+      }
+      .sixsigma-app .visual {
+        border: 1px dashed #aeb5bd;
+        border-radius: 12px;
+        padding: 15px;
+        background: #fafafa;
+      }
+      .sixsigma-app .visual b {
+        display: block;
+      }
+      .sixsigma-app .visual a {
+        color: #333;
+        font-weight: 700;
+      }
+      .sixsigma-app .timeline .row {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 12px;
+        margin: 10px 0;
+      }
+      .sixsigma-app .tag {
+        font-weight: 900;
+      }
+      .sixsigma-app .sigma {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .sixsigma-app .sigma div {
+        padding: 11px 6px;
+        text-align: center;
+        border-radius: 9px;
+        background: #eef0f2;
+      }
+      .sixsigma-app .sigma .six {
+        background: #111;
+        color: #fff;
+      }
+      .sixsigma-app .sigma strong {
+        display: block;
+        font-size: 18px;
+      }
+      .sixsigma-app .sigma small {
+        font-size: 11px;
+      }
+      .sixsigma-app .formula {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        background: #111;
+        color: #fff;
+        padding: 12px;
+        border-radius: 9px;
+        overflow: auto;
+      }
+      .sixsigma-app .quizq {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 13px;
+        margin: 9px 0;
+      }
+      .sixsigma-app .quizq label {
+        display: block;
+        margin: 5px 0;
+      }
+      .sixsigma-app .good {
+        color: var(--good);
+        font-weight: 800;
+      }
+      .sixsigma-app .warn {
+        color: var(--danger);
+        font-weight: 800;
+      }
+      .sixsigma-app canvas {
+        max-width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+      }
+      .sixsigma-app .photo {
+        overflow: hidden;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+        margin-top: 12px;
+      }
+      .sixsigma-app .photo img {
+        display: block;
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+      }
+      .sixsigma-app .photo figcaption {
+        padding: 10px 12px;
+        font-size: 12px;
+        color: #5b636b;
+      }
+      .sixsigma-app .photo figcaption a {
+        color: #333;
+        font-weight: 800;
+      }
+      .sixsigma-app .normal-wrap {
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr;
+        gap: 16px;
+        align-items: center;
+      }
+      .sixsigma-app .normal-controls {
+        display: grid;
+        gap: 9px;
+      }
+      .sixsigma-app .normal-controls button {
+        width: 100%;
+      }
+      .sixsigma-app .legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #555;
+      }
+      .sixsigma-app .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .sixsigma-app .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .sixsigma-app .dot.blue {
+        background: #3b82f6;
+      }
+      .sixsigma-app .dot.gray {
+        background: #aeb5bd;
+      }
+      .sixsigma-app .dot.dark {
+        background: #111;
+      }
+      .sixsigma-app .infographic {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        padding: 14px;
+        margin-top: 14px;
+      }
+      .sixsigma-app .infographic h3 {
+        margin: 0 0 6px;
+      }
+      .sixsigma-app .infographic .caption {
+        font-size: 12px;
+        color: #5b636b;
+        margin-top: 8px;
+      }
+      .sixsigma-app .ladder {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 7px;
+        align-items: end;
+        margin-top: 14px;
+      }
+      .sixsigma-app .ladder .step {
+        border: 1px solid #cfd4d9;
+        border-radius: 10px;
+        padding: 10px 6px;
+        text-align: center;
+        background: #f6f7f8;
+        cursor: pointer;
+        transition: 0.18s;
+        min-height: 70px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .sixsigma-app .ladder .step:hover,
+      .sixsigma-app .ladder .step.active {
+        transform: translateY(-3px);
+        background: #111;
+        color: #fff;
+      }
+      .sixsigma-app .ladder .step strong {
+        font-size: 18px;
+      }
+      .sixsigma-app .ladder .step small {
+        font-size: 11px;
+        margin-top: 3px;
+      }
+      .sixsigma-app .ladder-note {
+        margin-top: 10px;
+        padding: 11px;
+        border-radius: 9px;
+        background: #f1f3f5;
+        font-size: 13px;
+      }
+      .sixsigma-app .svgbox {
+        width: 100%;
+        overflow: auto;
+      }
+      .sixsigma-app .svgbox svg {
+        display: block;
+        width: 100%;
+        min-width: 620px;
+        height: auto;
+      }
+      .sixsigma-app .tool-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .sixsigma-app .case-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 16px;
+      }
+      .sixsigma-app .case-kpi {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+      .sixsigma-app .case-kpi .mini {
+        min-height: 90px;
+      }
+      .sixsigma-app .source-note {
+        font-size: 11px;
+        color: #666;
+        margin-top: 7px;
+      }
+      .sixsigma-app .clickhint {
+        font-size: 12px;
+        color: #666;
+        font-weight: 700;
+      }
+      .sixsigma-app .img-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .sixsigma-app .img-strip .photo img {
+        height: 220px;
+      }
+
+      .sixsigma-app {
+        --bg: #f5f7fb;
+        --ink: #172b4d;
+        --muted: #62748a;
+        --line: #dbe3ec;
+        --card: #fff;
+        --accent: #1976d2;
+        --accent2: #102a43;
+        --soft: #f0f7ff;
+        --good: #15803d;
+        --danger: #b91c1c;
+        color: #172b4d;
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+      }
+      .sixsigma-app .hero {
+        background: linear-gradient(135deg, #102a43, #1f5f8b);
+        border-radius: 18px;
+      }
+      .sixsigma-app .nav {
+        background: #fff;
+        border-bottom: 1px solid #dbe3ec;
+        padding: 8px 12px;
+      }
+      .sixsigma-app .nav button {
+        color: #29445f;
+      }
+      .sixsigma-app .nav button.active,
+      .sixsigma-app .phase.active,
+      .sixsigma-app .ladder .step:hover,
+      .sixsigma-app .ladder .step.active {
+        background: #1976d2;
+        color: #fff;
+        border-color: #1976d2;
+      }
+      .sixsigma-app .pill {
+        background: #e8f1fa;
+        color: #155e9a;
+      }
+      .sixsigma-app .formula,
+      .sixsigma-app .sigma .six {
+        background: #102a43;
+      }
+      .sixsigma-app .detail {
+        border-left-color: #1976d2;
+        background: #f0f7ff;
+      }
+      .sixsigma-app .card {
+        box-shadow: 0 8px 25px rgba(16, 42, 67, 0.08);
+      }
+      .sixsigma-app .section {
+        scroll-margin-top: 80px;
+      }
+      @media (max-width: 850px) {
+        .sixsigma-app .normal-wrap,
+        .sixsigma-app .tool-grid,
+        .sixsigma-app .case-grid,
+        .sixsigma-app .img-strip {
+          grid-template-columns: 1fr;
+        }
+        .sixsigma-app .case-kpi {
+          grid-template-columns: 1fr 1fr;
+        }
+        .sixsigma-app .ladder {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .sixsigma-app .phaseflow {
+          grid-template-columns: 1fr;
+        }
+        .sixsigma-app .arrow {
+          display: none;
+        }
+        .sixsigma-app .reveal {
+          grid-template-columns: 1fr;
+        }
+        .sixsigma-app .sigma {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="site-bar">
+      <div class="brand">
+        <b>Group 04</b><small>IIM Sirmaur · Executive MBA · Batch 03</small>
+      </div>
+
+      <div class="site-tabs" role="navigation" aria-label="Group navigation">
+        <a href="index.html">Group 04</a>
+        <a href="group-project.html">Group Project</a>
+        <a href="assignment-01.html" class="active" aria-current="page">Assignment 01</a>
+        <a href="assignment-02.html">Assignment 02</a>
+      </div>
+    </div>
+
+    <header id="home">
+      <div class="header-inner">
+        <div class="eyebrow">
+          Assignment 01 • Artificial Intelligence for Business
+        </div>
+
+        <h1>The Manager's Toolkit</h1>
+
+        <p class="subtitle">
+          Three practical management frameworks for measuring performance,
+          understanding employee motivation, and scaling technology adoption.
+        </p>
+      </div>
+    </header>
+
+    <nav>
+      <div class="nav-inner">
+        <a href="#overview">Overview</a><a href="#bsc">Balanced Scorecard</a
+        ><a href="#maslow">Maslow</a> <a href="#sixsigma">Six Sigma</a>
+        <a href="#tal">Technology Adoption</a
+        ><a href="#connect">How They Connect</a><a href="#tool">Mini-Tool</a>
+
+        <a href="#quiz">Quiz</a><a href="#quick">Quick Reference</a
+        ><a href="#references">References</a
+        ><a href="#built">How We Built This</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="overview">
+        <div class="hero-card">
+          <span class="badge">HOME / OVERVIEW</span>
+
+          <h2>Why these three frameworks?</h2>
+
+          <p>
+            Managers often need to answer three different questions at once:
+
+            <b
+              >Are we measuring performance properly? Are our people motivated
+              and supported? Can our innovation move from enthusiastic early
+              users to mainstream adoption?</b
+            >
+          </p>
+
+          <div class="grid3">
+            <div class="framework-card">
+              <div class="icon">📊</div>
+
+              <h3>Balanced Scorecard</h3>
+
+              <p>
+                <b>Question:</b> Are we translating strategy into a balanced set
+                of objectives and measures?
+              </p>
+            </div>
+
+            <div class="framework-card">
+              <div class="icon">🧠</div>
+
+              <h3>Maslow's Hierarchy of Needs</h3>
+
+              <p>
+                <b>Question:</b> What unmet human need may be preventing people
+                from performing or staying engaged?
+              </p>
+            </div>
+
+            <div class="framework-card">
+              <div class="icon">🚀</div>
+
+              <h3>Technology Adoption Lifecycle</h3>
+
+              <p>
+                <b>Question:</b> Which adopter group are we serving, and what
+                does that group need before it will adopt?
+              </p>
+            </div>
+          </div>
+
+          <div class="callout success">
+            <b>Selection rationale:</b> The three frameworks address
+            complementary managerial lenses: organisational performance, human
+            motivation, and innovation adoption. Together they move from
+
+            <b
+              >measuring the organisation → understanding its people → scaling
+              change and technology.</b
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="bsc">
+        <div class="card">
+          <span class="badge">FRAMEWORK 1</span>
+
+          <h2>Balanced Scorecard</h2>
+
+          <h3>A. Explanation of the Framework</h3>
+
+          <p>
+            The Balanced Scorecard (BSC) was developed by
+
+            <b>Robert S. Kaplan and David P. Norton</b> and introduced in their
+            Harvard Business Review article
+
+            <i>“The Balanced Scorecard—Measures That Drive Performance”</i> in
+            1992. It emerged from work with companies seeking a better way to
+            assess organisational performance than relying only on traditional
+            financial indicators.
+          </p>
+
+          <p>
+            The core idea is simple:
+
+            <b
+              >a manager should not judge performance only by money or
+              profit.</b
+            >
+
+            Financial results matter, but they should be viewed alongside
+            customer/stakeholder outcomes, internal processes, and learning and
+            growth. The four perspectives are connected, but the relationships
+            should be treated as strategic hypotheses rather than automatic
+            guarantees.
+          </p>
+
+          <div class="diagram">
+            <pre>
+
+                         BALANCED SCORECARD
+
+        ┌───────────────────────────────────────────┐
+
+        │              STRATEGIC OBJECTIVE          │
+
+        └─────────────────────┬─────────────────────┘
+
+                              │
+
+       ┌──────────────────────┼──────────────────────┐
+
+       ▼                      ▼                      ▼
+
+   FINANCIAL          CUSTOMER / STAKEHOLDER   INTERNAL PROCESS
+
+       │                      │                      │
+
+       └──────────────────────┼──────────────────────┘
+
+                              ▼
+
+                    LEARNING & GROWTH
+
+                              │
+
+                              ▼
+
+                     CAPABILITY → ACTION
+
+                     → CUSTOMER VALUE → RESULTS
+
+        </pre
+            >
+          </div>
+
+          <table>
+            <tr>
+              <th>Perspective</th>
+
+              <th>Managerial objective</th>
+
+              <th>Possible measures</th>
+            </tr>
+
+            <tr>
+              <td><b>Financial</b></td>
+
+              <td>Use resources efficiently and create value.</td>
+
+              <td>Budget variance, cost per participant, revenue, margin.</td>
+            </tr>
+
+            <tr>
+              <td><b>Customer / Stakeholder</b></td>
+
+              <td>Improve stakeholder experience and perceived value.</td>
+
+              <td>Satisfaction, attendance, feedback, retention.</td>
+            </tr>
+
+            <tr>
+              <td><b>Internal Process</b></td>
+
+              <td>Deliver work smoothly and reliably.</td>
+
+              <td>Timeliness, issue resolution, execution quality.</td>
+            </tr>
+
+            <tr>
+              <td><b>Learning & Growth</b></td>
+
+              <td>Build capability and improve future performance.</td>
+
+              <td>
+                Training, lessons learned, process improvements, capability
+                development.
+              </td>
+            </tr>
+          </table>
+
+          <h3>B. Why is it important for a manager?</h3>
+
+          <p>
+            Managers regularly face the problem of
+
+            <b>optimising one metric while damaging another</b>. Cutting costs
+            may improve short-term profit but reduce service quality; increasing
+            sales may improve revenue but create operational pressure; and
+            focusing heavily on today's results may reduce investment in
+            employee development or innovation.
+          </p>
+
+          <p>
+            At the frontline level, the framework helps employees understand how
+            daily activities contribute to broader objectives. At
+            middle-management level, it helps balance departmental goals,
+            budgets, customer expectations and operational performance. At
+            senior-management level, it provides a structured way to translate
+            strategy into measurable objectives and monitor progress.
+          </p>
+
+          <div class="callout warning">
+            <b>Limitations:</b> A BSC can become a large collection of KPIs
+            without clear priorities; reliable measurement can require time and
+            data; and the assumed cause-and-effect relationships between
+            perspectives do not always hold universally. Use it for strategic
+            and recurring management decisions rather than as a universal
+            solution for every one-time operational problem.
+          </div>
+
+          <h3>C. Real-Life Managerial Case: Institutional Event Planning</h3>
+
+          <div class="case">
+            <h4>1. Context</h4>
+
+            <p>
+              In a previous professional experience at a private
+              higher-education institution, the contributor was involved in
+              communication, promotional activities and coordination around
+              institutional events. The organisation had to manage
+              participation, brand visibility, stakeholder experience and
+              effective use of limited resources.
+            </p>
+
+            <h4>2. Challenge / Decision</h4>
+
+            <p>
+              For a major institutional event, time and resources were limited.
+              Management had to decide whether to focus more on promotional and
+              social-media visibility or on event execution, participant
+              experience and operational readiness.
+            </p>
+
+            <h4>3. What Actually Happened</h4>
+
+            <p>
+              Decisions were initially driven by immediate priorities,
+              management instructions and visible requirements. Promotional
+              activities were strongly emphasised because their outputs were
+              easy to observe through reach and engagement. Operational work
+              continued, but there was no single measurement system connecting
+              the different objectives.
+            </p>
+
+            <h4>4. Applying the Balanced Scorecard</h4>
+
+            <p>
+              The BSC would begin with a strategic objective:
+
+              <b
+                >deliver a successful event that strengthens institutional
+                reputation while generating value from the resources
+                invested.</b
+              >
+
+              Targets should then be defined before execution and reviewed
+              together rather than judging success only through social-media
+              reach or attendance.
+            </p>
+
+            <div class="scorecard">
+              <div class="score-cell">
+                <b>Financial:</b> budget discipline and value from resources.
+              </div>
+
+              <div class="score-cell">
+                <b>Customer/Stakeholder:</b> participant experience, attendance
+                and feedback.
+              </div>
+
+              <div class="score-cell">
+                <b>Internal Process:</b> event readiness, timeliness and issue
+                resolution.
+              </div>
+
+              <div class="score-cell">
+                <b>Learning & Growth:</b> lessons learned, process improvements
+                and capability building.
+              </div>
+            </div>
+
+            <h4>5. What Would Change</h4>
+
+            <p>
+              The biggest change would be <b>how priorities were balanced</b>.
+              Instead of asking “What activity should we do more of?”,
+              management could ask “Which combination of activities best
+              supports the overall strategic objective?” This reduces
+              over-investment in highly visible activities while protecting less
+              visible but equally important operational work.
+            </p>
+
+            <h4>6. Lesson</h4>
+
+            <p class="quote">
+              A manager should never confuse activity with performance. The
+              right measures are those that connect day-to-day work with the
+              overall strategic objective.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="maslow">
+        <div class="card">
+          <span class="badge">FRAMEWORK 2</span>
+
+          <h2>Maslow's Hierarchy of Needs</h2>
+
+          <h3>A. Explanation of the Framework</h3>
+
+          <p>
+            American psychologist <b>Abraham Maslow</b> introduced the hierarchy
+            in “A Theory of Human Motivation” (1943) and developed it further in
+
+            <i>Motivation and Personality</i> (1954). The familiar pyramid shape
+            was popularised later; the underlying idea is a hierarchy of needs
+            ranked by how strongly they claim a person's attention.
+          </p>
+
+          <p>
+            People are motivated by needs, and needs overlap. Until a basic need
+            is reasonably met, it can dominate attention. Once it is
+            sufficiently met, other needs may become more salient. For a
+            manager, the practical question is:
+
+            <b
+              >which unmet need is loudest for this person or team right now,
+              and is my action aimed at it?</b
+            >
+          </p>
+
+          <div class="maslow">
+            <div class="level l5">
+              5. Self-actualisation — realise potential, responsibility, career
+              path
+            </div>
+
+            <div class="level l4">
+              4. Esteem — respect, feedback, recognition, self-respect
+            </div>
+
+            <div class="level l3">
+              3. Love & Belonging — acceptance, connection, group membership
+            </div>
+
+            <div class="level l2">
+              2. Safety — security, stability, freedom from threat
+            </div>
+
+            <div class="level l1">
+              1. Physiological — food, rest, physical comfort
+            </div>
+          </div>
+
+          <p>
+            The lower four levels are often described as
+
+            <b>deficiency needs</b>: dissatisfaction follows when a need is
+            unmet. Self-actualisation is a <b>growth need</b>: the drive to use
+            one's full ability can strengthen when it is fed. Maslow stressed
+            that the order is not rigid; needs overlap and people can be partly
+            satisfied at several levels simultaneously.
+          </p>
+
+          <table>
+            <tr>
+              <th>Level</th>
+
+              <th>What it means</th>
+
+              <th>Example in a workplace / dental clinic</th>
+            </tr>
+
+            <tr>
+              <td>1. Physiological</td>
+
+              <td>Basic survival, food, rest, physical comfort.</td>
+
+              <td>Fair pay, breaks, workable workstation.</td>
+            </tr>
+
+            <tr>
+              <td>2. Safety</td>
+
+              <td>Security, stability, freedom from threat.</td>
+
+              <td>Predictable rosters, job security, safe late closing.</td>
+            </tr>
+
+            <tr>
+              <td>3. Love & belonging</td>
+
+              <td>Acceptance, connection and group membership.</td>
+
+              <td>Inclusion in huddles, team lunches and decisions.</td>
+            </tr>
+
+            <tr>
+              <td>4. Esteem</td>
+
+              <td>Respect from others and self-respect.</td>
+
+              <td>Feedback, credit, titles and no public criticism.</td>
+            </tr>
+
+            <tr>
+              <td>5. Self-actualisation</td>
+
+              <td>Realising one's potential.</td>
+
+              <td>Training, responsibility and a career path.</td>
+            </tr>
+          </table>
+
+          <h3>B. Why is it important for a manager?</h3>
+
+          <p>
+            At the frontline level, Maslow helps managers diagnose why a team
+            can remain disengaged despite reasonable pay. At the
+            middle-management level, it helps with role design, workload and
+            feedback. At the senior level, it supports reward, culture and
+            development policies that respond to what employees actually lack.
+          </p>
+
+          <p>
+            Without this lens, managers may default to one motivator—usually
+            money—and apply it everywhere. The framework changes the question
+            from <b>“How do I motivate them?”</b> to
+
+            <b>“What is stopping them from being motivated?”</b>
+          </p>
+
+          <div class="callout warning">
+            <b>Limitations:</b> Research does not strongly support a strict
+            five-step sequence. The model reflects mid-20th-century Western
+            individualist assumptions, needs can operate simultaneously, and
+            needs are inferred rather than directly measurable. Do not use it to
+            excuse low pay, label individuals, or as the only management tool.
+            Pair it with conversations and evidence; Herzberg or Alderfer's ERG
+            theory can provide complementary perspectives.
+          </div>
+
+          <h3>C. Real-Life Managerial Case: Dental Helpers Who Kept Leaving</h3>
+
+          <div class="case">
+            <h4>1. Context</h4>
+
+            <p>
+              The manager was responsible for hiring, pay, rosters and staff
+              issues in a dental practice. Reception and chairside helpers were
+              essential to daily flow because a dentist without a trained helper
+              sees fewer patients.
+            </p>
+
+            <h4>2. Challenge / Decision</h4>
+
+            <p>
+              Helpers repeatedly joined and left, often after only 3–6 months.
+              Each exit created recruitment and training costs, slowed dentists
+              and affected patients. The decision was how to build a stable team
+              instead of repeatedly replacing people.
+            </p>
+
+            <h4>3. What Happened Initially</h4>
+
+            <p>
+              Each departure was treated as a separate hiring problem. The
+              assumption was that helpers were leaving for slightly better pay
+              elsewhere, so salaries were raised and quick replacement drives
+              were used. The pattern continued.
+            </p>
+
+            <h4>4. Applying Maslow</h4>
+
+            <ul>
+              <li>
+                <b>Physiological:</b> pay and breaks were acceptable; this was
+                not the main cause.
+              </li>
+
+              <li>
+                <b>Safety:</b> unclear job security during probation,
+                last-minute overtime and late closing were problems.
+              </li>
+
+              <li>
+                <b>Belonging:</b> helpers sat outside the clinical group, ate
+                separately and heard decisions second-hand.
+              </li>
+
+              <li>
+                <b>Esteem:</b> some dentists corrected helpers in front of
+                patients; there was little recognition or feedback.
+              </li>
+
+              <li>
+                <b>Growth:</b> there was no clear route to learn new skills or
+                progress beyond “helper”.
+              </li>
+            </ul>
+
+            <p>
+              The salary increases had targeted a need that was already
+              reasonably met. The larger gaps were
+
+              <b>safety, belonging and esteem</b>.
+            </p>
+
+            <h4>5. What Would Change</h4>
+
+            <p>
+              Improve job-security communication at the end of probation; post
+              rosters a week ahead; cap overtime; ensure two people at closing;
+              include helpers in morning discussions and team social time;
+              prohibit public correction in front of patients; add monthly
+              feedback; create a senior-helper role with a pay step; and provide
+              training for longer-serving staff.
+            </p>
+
+            <h4>6. Lesson</h4>
+
+            <p class="quote">
+              When people keep leaving, do not just replace them or raise pay.
+              Ask what they are missing, find the lowest level that is broken,
+              and fix that first.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tal">
+        <div class="card">
+          <span class="badge">FRAMEWORK 3</span>
+
+          <h2>Technology Adoption Lifecycle</h2>
+
+          <h3>A. Explanation of the Framework</h3>
+
+          <p>
+            The Technology Adoption Lifecycle traces to research by
+
+            <b>Joe M. Bohlen and George M. Beal</b> (1957) on adoption of hybrid
+            seed corn. <b>Everett M. Rogers</b> later generalised diffusion of
+            innovations, and <b>Geoffrey A. Moore</b> adapted the idea for
+            high-technology markets in <i>Crossing the Chasm</i> (1991),
+            highlighting the difficult transition from early adopters to the
+            early majority.
+          </p>
+
+          <p>
+            The core idea is that customers do not adopt a breakthrough
+            technology simultaneously. Adoption differs with risk tolerance,
+            technical competence and practical business needs. Managers
+            therefore should not market, support or build the product
+            identically for every segment.
+          </p>
+
+          <div class="adoption">
+            <div class="adopt">Innovators<br /><small>2.5%</small></div>
+
+            <div class="adopt">Early Adopters<br /><small>13.5%</small></div>
+
+            <div class="adopt chasm">
+              THE CHASM<br /><small>Visionaries → Pragmatists</small>
+            </div>
+
+            <div class="adopt">Early Majority<br /><small>34%</small></div>
+
+            <div class="adopt">
+              Late Majority / Laggards<br /><small>34% / 16%</small>
+            </div>
+          </div>
+
+          <table>
+            <tr>
+              <th>Segment</th>
+
+              <th>Typical behaviour</th>
+
+              <th>Managerial emphasis</th>
+            </tr>
+
+            <tr>
+              <td><b>Innovators (2.5%)</b></td>
+
+              <td>Technology enthusiasts; high tolerance for bugs and risk.</td>
+
+              <td>Early access, experimentation and technical depth.</td>
+            </tr>
+
+            <tr>
+              <td><b>Early Adopters (13.5%)</b></td>
+
+              <td>
+                Visionaries seeking strategic advantage and transformation.
+              </td>
+
+              <td>Vision, strategic value and differentiated use cases.</td>
+            </tr>
+
+            <tr>
+              <td><b>Early Majority (34%)</b></td>
+
+              <td>
+                Pragmatists seeking proven ROI, complete solutions and
+                references.
+              </td>
+
+              <td>Proof, reliability, ROI, security and peer evidence.</td>
+            </tr>
+
+            <tr>
+              <td><b>Late Majority (34%)</b></td>
+
+              <td>
+                Conservative and risk-sensitive; adopts when technology is
+                established.
+              </td>
+
+              <td>Standards, simplicity, support and reduced risk.</td>
+            </tr>
+
+            <tr>
+              <td><b>Laggards (16%)</b></td>
+
+              <td>
+                Sceptical and likely to adopt only when established approaches
+                are no longer viable.
+              </td>
+
+              <td>Practical necessity, support and clear reasons to change.</td>
+            </tr>
+          </table>
+
+          <div class="callout purple">
+            <b>The Chasm:</b> Early adopters may accept an incomplete product
+            because they value radical change. The early majority expects
+            reliability, complete solutions and reference cases from peers. A
+            technology can therefore have strong early enthusiasm while still
+            failing to achieve mainstream adoption.
+          </div>
+
+          <h3>B. Why is it important for a manager?</h3>
+
+          <p>
+            The framework helps product and innovation managers avoid building
+            only for vocal technology enthusiasts when the goal is mainstream
+            scale. It informs product development, go-to-market messaging and
+            resource allocation. Early users may respond to novelty and
+            strategic possibility, while mainstream users may demand security,
+            stability, integration, evidence and predictable ROI.
+          </p>
+
+          <p>
+            It is especially useful when launching a new technology, rolling out
+            a digital tool or trying to scale an innovation beyond pilot users.
+          </p>
+
+          <div class="callout warning">
+            <b>Limitations:</b> Adoption may not be permanent in fast-moving
+            technology markets; regulatory, geopolitical or ethical constraints
+            can stop adoption regardless of customer willingness; and people can
+            behave differently for different technologies. Do not treat the
+            categories as permanent personality labels. Pair the lifecycle with
+            tools such as the Technology Acceptance Model when appropriate.
+          </div>
+
+          <h3>
+            C. Real-Life Managerial Case: Enterprise Deployment of Generative AI
+            Agents
+          </h3>
+
+          <div class="case">
+            <h4>1. Context</h4>
+
+            <p>
+              An enterprise automation initiative at a mid-sized IT services
+              firm (about 3,500 employees) introduced an LLM-powered internal
+              code-generation and document-analysis assistant to improve
+              consultant productivity.
+            </p>
+
+            <h4>2. Challenge / Decision</h4>
+
+            <p>
+              Despite enterprise licences, sitewide adoption stalled at about
+              18% six months after rollout. Management wanted broader adoption
+              to justify the licence cost. The central decision was how to
+              bridge the gap between early enthusiastic users and mainstream
+              operational reliance.
+            </p>
+
+            <h4>3. What Happened Initially</h4>
+
+            <p>
+              Management treated low usage as an employee-incentive problem.
+              Mandatory usage guidelines, company-wide hackathons and bonuses
+              temporarily increased activity, but usage fell back after the
+              events.
+            </p>
+
+            <h4>4. Applying the Lifecycle</h4>
+
+            <ul>
+              <li>
+                <b>Innovators & Early Adopters (~18%):</b> senior research
+                engineers were comfortable with complex prompts, hallucinated
+                outputs and technical integrations.
+              </li>
+
+              <li>
+                <b>The Chasm:</b> a trust and workflow gap separated those
+                enthusiasts from mainstream project teams.
+              </li>
+
+              <li>
+                <b>Early Majority:</b> mainstream developers wanted reliable,
+                project-specific, privacy-safe and complete solutions rather
+                than an open-ended assistant.
+              </li>
+
+              <li>
+                <b>Late Majority & Laggards:</b> some experienced project leads
+                preferred legacy workflows and saw prompt engineering as extra
+                unbillable work.
+              </li>
+            </ul>
+
+            <h4>5. Solution Strategy</h4>
+
+            <p>
+              The rollout shifted from a mandatory sitewide drive to a pragmatic
+              beachhead approach: isolate one high-volume business unit,
+              customise the AI solution to its repositories, add an automated
+              compliance filter, promote peer case studies showing faster
+              delivery, and integrate the tool directly into standard IDE
+              extensions.
+            </p>
+
+            <h4>6. Lesson</h4>
+
+            <p class="quote">
+              You cannot force mainstream adoption of AI through mandates or
+              hype. Identify pragmatist users, build a complete solution for a
+              high-impact beachhead, reduce operational risk, and let
+              peer-validated results drive expansion.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="connect">
+        <div class="card">
+          <span class="badge">HOW THE THREE CONNECT</span>
+
+          <h2>Measure → Motivate → Scale</h2>
+
+          <div class="grid3">
+            <div class="framework-card">
+              <span class="badge">01</span>
+
+              <h3>Balanced Scorecard</h3>
+
+              <p>
+                <b>Are we measuring the right outcomes?</b><br />Translate
+                strategy into a balanced set of financial, stakeholder, process
+                and learning measures.
+              </p>
+            </div>
+
+            <div class="framework-card">
+              <span class="badge">02</span>
+
+              <h3>Maslow</h3>
+
+              <p>
+                <b>Are our people able and willing to perform?</b><br />Diagnose
+                the unmet human needs behind disengagement, turnover or
+                resistance.
+              </p>
+            </div>
+
+            <div class="framework-card">
+              <span class="badge">03</span>
+
+              <h3>Technology Adoption Lifecycle</h3>
+
+              <p>
+                <b>Can the innovation scale?</b><br />Match product, evidence,
+                messaging and support to the adopter segment.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout success">
+            <b>One-line logic:</b> Measure performance broadly → understand the
+            human barriers → design adoption for the people who must actually
+            use the change.
+          </div>
+        </div>
+      </section>
+
+      <section id="tool">
+        <div class="card">
+          <span class="badge">OPTIONAL INTERACTIVE MINI-TOOL</span>
+
+          <h2>Manager's Diagnostic</h2>
+
+          <p>
+            Select the problem you are facing. The tool suggests which of the
+            three frameworks to start with and gives you a diagnostic question.
+          </p>
+
+          <label><b>Management problem</b></label>
+
+          <select id="problem">
+            <option value="">Choose a problem...</option>
+
+            <option value="performance">
+              We are achieving activity, but results are unclear or unbalanced.
+            </option>
+
+            <option value="people">
+              Employees are disengaged, leaving or resisting despite reasonable
+              pay.
+            </option>
+
+            <option value="adoption">
+              An AI/technology pilot is popular with enthusiasts but not
+              mainstream users.
+            </option>
+
+            <option value="change">
+              We need to connect organisational performance, people and a
+              technology rollout.
+            </option>
+          </select>
+
+          <button style="margin-top: 10px" onclick="diagnose()">
+            Diagnose
+          </button>
+
+          <div id="diagResult" class="result"></div>
+        </div>
+      </section>
+
+      <section id="quiz">
+        <div class="card">
+          <span class="badge">REQUIRED SELF-CHECK QUIZ</span>
+
+          <h2>Test Your Understanding</h2>
+
+          <form id="quizForm">
+            <div class="quiz-q">
+              <b>1. What is the main purpose of the Balanced Scorecard?</b>
+
+              <label class="option"
+                ><input type="radio" name="q1" value="a" /> Measure only
+                profit.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q1" value="b" /> Translate strategy
+                into a balanced set of objectives and measures.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q1" value="c" /> Replace all
+                operational reports.</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b
+                >2. Which is NOT one of the classic Balanced Scorecard
+                perspectives?</b
+              >
+
+              <label class="option"
+                ><input type="radio" name="q2" value="a" /> Financial</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q2" value="b" /> Customer /
+                Stakeholder</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q2" value="c" /> Competitive Threat
+                Index</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b
+                >3. Why should Balanced Scorecard cause-and-effect relationships
+                be treated cautiously?</b
+              >
+
+              <label class="option"
+                ><input type="radio" name="q3" value="a" /> They are always
+                mathematically proven.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q3" value="b" /> The relationships
+                are strategic hypotheses, not universal guarantees.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q3" value="c" /> The framework has no
+                measures.</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b
+                >4. According to the supplied Maslow material, what should a
+                manager diagnose first?</b
+              >
+
+              <label class="option"
+                ><input type="radio" name="q4" value="a" /> Which unmet need is
+                loudest for the person or team.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q4" value="b" /> Which employee wants
+                the highest salary.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q4" value="c" /> Which department has
+                the biggest budget.</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b>5. Why is Maslow's strict five-step order a limitation?</b>
+
+              <label class="option"
+                ><input type="radio" name="q5" value="a" /> People never have
+                more than one need.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q5" value="b" /> Research support for
+                a rigid sequence is weak and needs can overlap.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q5" value="c" /> Safety is not a
+                human need.</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b
+                >6. In the dental-helper case, why did salary increases have
+                little effect?</b
+              >
+
+              <label class="option"
+                ><input type="radio" name="q6" value="a" /> Pay was already
+                reasonably meeting the physiological need.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q6" value="b" /> Salary is never
+                important.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q6" value="c" /> Helpers did not
+                receive breaks.</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b
+                >7. Which group is most associated with pragmatism and demands
+                for proof and reliability?</b
+              >
+
+              <label class="option"
+                ><input type="radio" name="q7" value="a" /> Innovators</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q7" value="b" /> Early
+                Majority</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q7" value="c" /> Laggards</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b>8. What is “the chasm” in technology adoption?</b>
+
+              <label class="option"
+                ><input type="radio" name="q8" value="a" /> The gap between
+                early adopters and the early majority.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q8" value="b" /> The gap between
+                revenue and profit.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q8" value="c" /> The gap between HR
+                and finance.</label
+              >
+            </div>
+
+            <div class="quiz-q">
+              <b>9. Why did the enterprise AI case use a beachhead strategy?</b>
+
+              <label class="option"
+                ><input type="radio" name="q9" value="a" /> To force every
+                employee to use the tool immediately.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q9" value="b" /> To build a complete,
+                lower-risk solution in one high-impact unit and use peer
+                evidence to expand.</label
+              >
+
+              <label class="option"
+                ><input type="radio" name="q9" value="c" /> To avoid measuring
+                adoption.</label
+              >
+            </div>
+
+            <button type="button" onclick="gradeQuiz()">Check Score</button>
+
+            <div id="quizScore" class="score"></div>
+
+            <div id="quizExplain" class="result"></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="quick">
+        <div class="card">
+          <span class="badge">REQUIRED QUICK-REFERENCE CARD</span>
+
+          <h2>One-Screen Manager's Cheat Sheet</h2>
+
+          <table>
+            <tr>
+              <th>Framework</th>
+
+              <th>Use when...</th>
+
+              <th>Key question</th>
+
+              <th>Remember</th>
+            </tr>
+
+            <tr>
+              <td><b>Balanced Scorecard</b></td>
+
+              <td>
+                You need to translate strategy into measurable, balanced
+                performance objectives.
+              </td>
+
+              <td>Are we measuring what really drives the strategy?</td>
+
+              <td>
+                Financial + Customer/Stakeholder + Internal Process + Learning &
+                Growth.
+              </td>
+            </tr>
+
+            <tr>
+              <td><b>Maslow</b></td>
+
+              <td>People are disengaged, leaving or resisting change.</td>
+
+              <td>What unmet need is most important right now?</td>
+
+              <td>Use as a diagnostic prompt, not a rigid scientific law.</td>
+            </tr>
+
+            <tr>
+              <td><b>Technology Adoption Lifecycle</b></td>
+
+              <td>You are launching or scaling an innovation.</td>
+
+              <td>
+                Who is adopting, who is not, and what does the next group need?
+              </td>
+
+              <td>
+                Innovators → Early Adopters → Chasm → Early Majority → Late
+                Majority → Laggards.
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="references">
+        <div class="card">
+          <span class="badge">REFERENCES</span>
+
+          <h2>Credible Sources</h2>
+
+          <ol>
+            <li>
+              Kaplan, R. S., & Norton, D. P. (1992).
+
+              <i>The Balanced Scorecard—Measures That Drive Performance</i>.
+              Harvard Business Review.
+            </li>
+
+            <li>
+              Kaplan, R. S., & Norton, D. P. (1996).
+
+              <i>The Balanced Scorecard: Translating Strategy into Action</i>.
+              Harvard Business School Press.
+            </li>
+
+            <li>
+              Maslow, A. H. (1943). <i>A Theory of Human Motivation</i>.
+              Psychological Review, 50(4), 370–396.
+            </li>
+
+            <li>
+              Maslow, A. H. (1954). <i>Motivation and Personality</i>. Harper &
+              Row.
+            </li>
+
+            <li>
+              Wahba, M. A., & Bridwell, L. G. (1976).
+
+              <i
+                >Maslow Reconsidered: A Review of Research on the Need Hierarchy
+                Theory</i
+              >. Organizational Behavior and Human Performance, 15(2), 212–240.
+            </li>
+
+            <li>
+              Bohlen, J. M., & Beal, G. M. (1957). <i>The Diffusion Process</i>.
+              Special Report No. 18, Agriculture Extension Service, Iowa State
+              College.
+            </li>
+
+            <li>
+              Rogers, E. M. (1962). <i>Diffusion of Innovations</i>. Free Press
+              of Glencoe.
+            </li>
+
+            <li>
+              Moore, G. A. (1991).
+
+              <i
+                >Crossing the Chasm: Marketing and Selling High-Tech Products to
+                Mainstream Customers</i
+              >. HarperBusiness.
+            </li>
+
+            <li>
+              Davis, F. D. (1989). Perceived usefulness, perceived ease of use,
+              and user acceptance of information technology.
+
+              <i>MIS Quarterly</i>, 13(3), 319–340.
+            </li>
+          </ol>
+
+          <div class="callout warning">
+            <b>Academic-integrity reminder:</b> Verify the final references,
+            quotations and case details against the original source files before
+            submission. The real-life cases in this page are based on the
+            supplied group-member material.
+          </div>
+        </div>
+      </section>
+
+      <section id="built">
+        <div class="card">
+          <span class="badge">OPTIONAL: HOW WE BUILT THIS</span>
+
+          <h2>How We Built This App</h2>
+
+          <p>
+            This page is included because the assignment permits and encourages
+            disclosure of AI-assisted development.
+          </p>
+
+          <table>
+            <tr>
+              <th>Area</th>
+
+              <th>Group entry to complete</th>
+            </tr>
+
+            <tr>
+              <td>AI tools used</td>
+
+              <td>
+                [List tools used, e.g., ChatGPT, Claude, coding assistants]
+              </td>
+            </tr>
+
+            <tr>
+              <td>Key prompts / workflow</td>
+
+              <td>
+                [Briefly describe how the group used AI for structure, content
+                or coding]
+              </td>
+            </tr>
+
+            <tr>
+              <td>What the group verified/corrected</td>
+
+              <td>
+                [List definitions, dates, references or wording independently
+                checked]
+              </td>
+            </tr>
+
+            <tr>
+              <td>Division of work</td>
+
+              <td>[Member → framework/content/design/testing]</td>
+            </tr>
+          </table>
+
+          <p class="small">
+            The group remains responsible for accuracy. Organisation names and
+            confidential information should be anonymised where required.
+          </p>
+        </div>
+      </section>
+
+      <section id="sixsigma">
+        <div class="card">
+          <span class="badge">FRAMEWORK 4</span>
+          <h2>Six Sigma & DMAIC</h2>
+          <p>
+            Explore Six Sigma as the fourth framework in the Manager's Toolkit.
+            The interactive learning module below uses the same navy-and-blue
+            visual language as Assignment 01.
+          </p>
+          <div class="callout success">
+            <b>Managerial lens:</b> Reduce process variation, identify root
+            causes with evidence, improve performance, and sustain gains through
+            control.
+          </div>
+        </div>
+        <div class="sixsigma-app">
+          <header class="hero">
+            <h1>Six Sigma & DMAIC — Interactive Managerial Learning</h1>
+
+            <p>
+              From the history of Six Sigma to DPMO, DMAIC, statistical tools,
+              managerial decisions and AI-enabled improvement. Click, calculate
+              and explore rather than reading a static report.
+            </p>
+          </header>
+
+          <nav class="nav" id="nav">
+            <button class="active" data-s="story">1. Story</button>
+
+            <button data-s="basics">2. Six Sigma Basics</button>
+
+            <button data-s="dmaic">3. DMAIC</button>
+
+            <button data-s="dpmo">4. DPMO & Sigma</button>
+
+            <button data-s="tools">5. Tools</button>
+
+            <button data-s="case">6. Managerial Case</button>
+
+            <button data-s="framework">7. Frameworks</button>
+
+            <button data-s="ai">8. AI + DMAIC</button>
+
+            <button data-s="calculator">9. Calculator</button>
+
+            <button data-s="quiz">10. Quiz</button>
+
+            <button data-s="visuals">11. Visuals</button>
+          </nav>
+
+          <section id="story" class="section active">
+            <div class="card">
+              <h2>Why did Six Sigma emerge?</h2>
+
+              <p>
+                Six Sigma grew from Motorola's quality journey. Motorola says it
+                invented the Six Sigma quality improvement process in
+                <b>1986</b>. Its historical material shows that customer
+                expectations, quality improvement, process control, training and
+                customer satisfaction were central to the programme.
+                <a
+                  href="https://www.motorolasolutions.com/en_us/about/history/timeline.html"
+                  target="_blank"
+                  >Motorola historical source</a
+                >.
+              </p>
+
+              <div class="timeline">
+                <div class="row">
+                  <div class="tag">1979–81</div>
+                  <div>
+                    Renewed quality focus and a goal of a tenfold quality
+                    improvement.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">1986</div>
+                  <div>
+                    Motorola identifies Six Sigma as its formal quality
+                    improvement process.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">1987</div>
+                  <div>
+                    Motorola set tougher quality goals and targeted Six Sigma
+                    capability by 1992.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">1988</div>
+                  <div>
+                    Motorola's annual report described Six Sigma as a
+                    company-wide quality goal linked to customer satisfaction
+                    and process improvement.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Today</div>
+                  <div>
+                    Six Sigma is used as a disciplined process-improvement
+                    approach across manufacturing and service environments.
+                  </div>
+                </div>
+              </div>
+
+              <div class="photo">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Dabbawala%2C_Mumbai%2C_India_%2852822285094%29.jpg/3840px-Dabbawala%2C_Mumbai%2C_India_%2852822285094%29.jpg"
+                  alt="Mumbai dabbawalas with bicycles and lunchbox bags"
+                />
+
+                <figcaption>
+                  <b>Indian process-excellence analogy:</b> Mumbai Dabbawalas.
+                  Use this image to introduce the idea of disciplined handoffs,
+                  standard work, timing and error prevention before moving into
+                  Six Sigma. This is an analogy—not a claim that the dabbawala
+                  system is formally “Six Sigma certified.” Photo: Ninara,
+                  Wikimedia Commons, CC BY 2.0.
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:Dabbawala,_Mumbai,_India_(52822285094).jpg"
+                    target="_blank"
+                    >Source & licence</a
+                  >.
+                </figcaption>
+              </div>
+
+              <div class="detail">
+                <b>Indian context → Six Sigma:</b> The question is not “Who
+                works harder?” but “How does a process consistently deliver the
+                required outcome?” That is the managerial mindset DMAIC
+                formalises.
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Why the Dabbawala example works for an MBA audience</h2>
+
+              <div class="grid">
+                <div class="mini">
+                  <b>DEFINE</b
+                  ><span class="muted"
+                    >Customer outcome: lunch reaches the right workplace at the
+                    required time.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>MEASURE</b
+                  ><span class="muted"
+                    >Think in terms of time, handoffs, routing, errors and
+                    exceptions.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>ANALYZE</b
+                  ><span class="muted"
+                    >Ask where delays, mix-ups or rework can enter the
+                    flow.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>CONTROL</b
+                  ><span class="muted"
+                    >Standardisation and clear roles make the system less
+                    dependent on individual heroics.</span
+                  >
+                </div>
+              </div>
+
+              <p class="muted">
+                <b>Teaching point:</b> this makes Six Sigma relatable in an
+                Indian context before introducing the statistical language of
+                variation, sigma and DPMO.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2>What is Six Sigma in one sentence?</h2>
+
+              <div class="big">
+                Reduce variation → reduce defects → improve customer value.
+              </div>
+
+              <p class="muted">
+                ASQ defines Six Sigma as a disciplined quality-improvement
+                method aimed at improving process capability by reducing and
+                eliminating variation that can cause defects or errors.
+                <a
+                  href="https://asq.org/quality-resources/six-sigma"
+                  target="_blank"
+                  >ASQ Six Sigma reference</a
+                >.
+              </p>
+
+              <div class="grid">
+                <div class="mini">
+                  <b>Customer</b
+                  ><span class="muted">Translate requirements into CTQs.</span>
+                </div>
+
+                <div class="mini">
+                  <b>Process</b
+                  ><span class="muted"
+                    >Understand variation and performance.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Data</b
+                  ><span class="muted">Replace assumptions with evidence.</span>
+                </div>
+
+                <div class="mini">
+                  <b>Business</b
+                  ><span class="muted"
+                    >Connect quality to cost, speed, risk and
+                    satisfaction.</span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="basics" class="section">
+            <div class="card">
+              <h2>Six Sigma Basics — Build the foundation</h2>
+
+              <div class="grid">
+                <div class="mini">
+                  <b>Defect</b
+                  ><span class="muted"
+                    >A failure to meet a specified requirement or customer
+                    requirement.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Defective unit</b
+                  ><span class="muted"
+                    >A unit containing one or more defects.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Opportunity</b
+                  ><span class="muted"
+                    >A distinct chance for a defect to occur.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Variation</b
+                  ><span class="muted"
+                    >Differences in process output around its central
+                    tendency.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>CTQ</b
+                  ><span class="muted"
+                    >Critical-to-Quality customer/output characteristic.</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Critical X</b
+                  ><span class="muted"
+                    >A validated process/input variable that materially
+                    influences Y.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Why defects matter at DPMO level</h2>
+
+              <p>
+                A defect count alone can be misleading because processes have
+                different numbers of opportunities for failure. DPMO normalises
+                defects by the number of opportunities. ASQ gives the formula as
+                D/(U×O)×1,000,000.
+                <a
+                  href="https://asq.org/quality-resources/articles/case-studies/six-sigmas-power-to-save-a-dmaic-project-reduces-energy-consumption-for-visible-savings"
+                  target="_blank"
+                  >ASQ reference</a
+                >.
+              </p>
+
+              <div class="formula">
+                DPMO = Defects ÷ (Units × Opportunities per Unit) × 1,000,000
+              </div>
+
+              <br />
+
+              <div class="formgrid">
+                <div class="field">
+                  <label>Defects</label
+                  ><input id="bd" type="number" value="3" />
+                </div>
+
+                <div class="field">
+                  <label>Units</label
+                  ><input id="bu" type="number" value="300" />
+                </div>
+
+                <div class="field">
+                  <label>Opportunities / unit</label
+                  ><input id="bo" type="number" value="3" />
+                </div>
+              </div>
+
+              <button class="action" id="bdcalc">Calculate DPMO</button>
+
+              <div class="out" id="bdout"></div>
+
+              <p class="muted">
+                <b>Example:</b> 3 defects / (300 units × 3 opportunities) ×
+                1,000,000 = 3,333 DPMO. ASQ uses a similar payroll-process
+                example and shows how DPMO can be translated to an approximate
+                sigma level.
+                <a
+                  href="https://asq.org/quality-resources/articles/case-studies/six-sigmas-power-to-save-a-dmaic-project-reduces-energy-consumption-for-visible-savings"
+                  target="_blank"
+                  >ASQ reference</a
+                >.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2>
+                Normal Distribution — understand variation before understanding
+                Sigma
+              </h2>
+
+              <p>
+                A normal distribution is a useful model for explaining how
+                measurements cluster around a mean and how standard deviation
+                describes spread. The familiar <b>68–95–99.7 rule</b> says
+                approximately 68%, 95% and 99.7% of observations fall within
+                ±1σ, ±2σ and ±3σ respectively when the distribution is normal.
+              </p>
+
+              <div class="normal-wrap">
+                <div>
+                  <canvas
+                    id="normalChart"
+                    width="1100"
+                    height="390"
+                    aria-label="Interactive normal distribution showing standard deviation bands"
+                  ></canvas>
+
+                  <div class="legend">
+                    <span><i class="dot blue"></i>Within ±1σ ≈ 68%</span
+                    ><span><i class="dot gray"></i>Within ±2σ ≈ 95%</span
+                    ><span><i class="dot dark"></i>Within ±3σ ≈ 99.7%</span>
+                  </div>
+                </div>
+
+                <div class="normal-controls">
+                  <div class="mini">
+                    <b>MEAN (μ)</b
+                    ><span class="muted"
+                      >The centre of the process distribution.</span
+                    >
+                  </div>
+
+                  <div class="mini">
+                    <b>STANDARD DEVIATION (σ)</b
+                    ><span class="muted"
+                      >How widely the observations spread around the mean.</span
+                    >
+                  </div>
+
+                  <div class="mini">
+                    <b>MANAGERIAL QUESTION</b
+                    ><span class="muted"
+                      >Is the process centred, how much does it vary, and where
+                      are the customer/specification limits?</span
+                    >
+                  </div>
+
+                  <button class="action" id="normalToggle">
+                    Show / hide sigma bands
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail">
+                <b>Important:</b> the 68–95–99.7 rule explains a normal
+                distribution; it is not itself the definition of a “Six Sigma
+                process.” Six Sigma capability also depends on specification
+                limits, centring, process variation and the convention being
+                used.
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Sigma level — what does “better” mean?</h2>
+
+              <p class="muted">
+                The common Six Sigma convention, using the traditional 1.5σ
+                long-term shift assumption, associates higher sigma levels with
+                fewer DPMO. Use the table as a quality benchmark, not as a claim
+                that every real process follows an ideal normal distribution.
+              </p>
+
+              <div class="sigma">
+                <div><strong>1σ</strong><small>690,000 DPMO</small></div>
+
+                <div><strong>2σ</strong><small>308,000 DPMO</small></div>
+
+                <div><strong>3σ</strong><small>66,800 DPMO</small></div>
+
+                <div><strong>4σ</strong><small>6,210 DPMO</small></div>
+
+                <div><strong>5σ</strong><small>230 DPMO</small></div>
+
+                <div class="six">
+                  <strong>6σ</strong><small>3.4 DPMO</small>
+                </div>
+              </div>
+
+              <p>
+                <b>Managerial significance:</b> moving from 4σ to 5σ is not just
+                a statistical achievement. It means dramatically fewer
+                opportunities are converted into defects, with potential effects
+                on rework, complaints, warranty, downtime, cost and customer
+                trust. ASQ lists the same benchmark levels.
+                <a
+                  href="https://asq.org/quality-resources/six-sigma"
+                  target="_blank"
+                  >ASQ Six Sigma reference</a
+                >.
+              </p>
+
+              <div class="visual">
+                <b>Recommended picture</b> Use the interactive
+                normal-distribution chart above for the concept, then use a Six
+                Sigma capability curve with specification limits as the next
+                visual. Wikimedia Commons also hosts a reusable Six Sigma
+                normal-distribution illustration.
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:6_Sigma_Normal_distribution.svg"
+                  target="_blank"
+                  >Open reusable Six Sigma distribution visual</a
+                >.
+              </div>
+
+              <div class="infographic">
+                <h3>
+                  DPMO Ladder — from frequent defects to Six Sigma quality
+                </h3>
+
+                <p class="clickhint">
+                  Click a sigma level to translate the statistic into a
+                  managerial meaning.
+                </p>
+
+                <div class="ladder" id="dpmoLadder">
+                  <div class="step" data-s="1">
+                    <strong>1σ</strong><small>690,000</small>
+                  </div>
+
+                  <div class="step" data-s="2">
+                    <strong>2σ</strong><small>308,000</small>
+                  </div>
+
+                  <div class="step" data-s="3">
+                    <strong>3σ</strong><small>66,800</small>
+                  </div>
+
+                  <div class="step" data-s="4">
+                    <strong>4σ</strong><small>6,210</small>
+                  </div>
+
+                  <div class="step" data-s="5">
+                    <strong>5σ</strong><small>230</small>
+                  </div>
+
+                  <div class="step" data-s="6">
+                    <strong>6σ</strong><small>3.4</small>
+                  </div>
+                </div>
+
+                <div class="ladder-note" id="ladderNote">
+                  <b>6σ:</b> 3.4 DPMO under the traditional Six Sigma convention
+                  — a benchmark for extremely low defect opportunity rates.
+                </div>
+
+                <div class="source-note">
+                  Benchmark values follow the ASQ Six Sigma convention. The
+                  ladder is a teaching visual, not a claim that every real
+                  process is normally distributed.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="dmaic" class="section">
+            <div class="card">
+              <h2>DMAIC — Learn it as an interactive decision journey</h2>
+
+              <p class="muted">
+                Click each stage. Each stage answers a different managerial
+                question and produces an output needed by the next stage.
+              </p>
+
+              <div class="phaseflow" id="phaseflow">
+                <div class="phase active" data-p="Define">
+                  <strong>DEFINE</strong><span>Frame the problem</span>
+                </div>
+
+                <div class="phase" data-p="Measure">
+                  <strong>MEASURE</strong><span>Build the baseline</span>
+                </div>
+
+                <div class="phase" data-p="Analyze">
+                  <strong>ANALYZE</strong><span>Validate the Xs</span>
+                </div>
+
+                <div class="phase" data-p="Improve">
+                  <strong>IMPROVE</strong><span>Test the solution</span>
+                </div>
+
+                <div class="phase" data-p="Control">
+                  <strong>CONTROL</strong><span>Sustain the gain</span>
+                </div>
+              </div>
+
+              <div class="detail" id="dmaicDetail"></div>
+            </div>
+
+            <div class="card">
+              <h2>DMAIC in plain language</h2>
+
+              <div class="grid">
+                <div class="mini">
+                  <b>Define</b> Stop solving the wrong problem.
+                </div>
+
+                <div class="mini">
+                  <b>Measure</b> Quantify how bad it really is.
+                </div>
+
+                <div class="mini">
+                  <b>Analyze</b> Separate likely causes from validated causes.
+                </div>
+
+                <div class="mini">
+                  <b>Improve</b> Test the intervention before scaling.
+                </div>
+
+                <div class="mini">
+                  <b>Control</b> Make the improvement survive after the project
+                  ends.
+                </div>
+              </div>
+
+              <p class="muted">
+                ASQ describes DMAIC as a structured approach for improving
+                existing processes that do not meet performance standards or
+                customer expectations.
+                <a
+                  href="https://asq.org/quality-resources/dmaic"
+                  target="_blank"
+                  >ASQ DMAIC reference</a
+                >.
+              </p>
+            </div>
+          </section>
+
+          <section id="dpmo" class="section">
+            <div class="card">
+              <h2>DPMO — Why the denominator matters</h2>
+
+              <p>Imagine two processes:</p>
+
+              <div class="grid">
+                <div class="mini">
+                  <b>Process A</b>
+                  <p>10 defects in 1,000 units</p>
+                  <p class="metric">10,000 DPMO</p>
+                  <span class="muted">If there is 1 opportunity per unit.</span>
+                </div>
+
+                <div class="mini">
+                  <b>Process B</b>
+                  <p>10 defects in 1,000 units</p>
+                  <p class="metric">2,000 DPMO</p>
+                  <span class="muted"
+                    >If there are 5 opportunities per unit.</span
+                  >
+                </div>
+              </div>
+
+              <p class="muted">
+                The same number of observed defects can represent a different
+                opportunity-adjusted quality level. This is why Six Sigma uses
+                DPMO rather than simply counting defects. DPMO is a counting
+                mechanism that allows comparison across processes with different
+                complexity.
+                <a
+                  href="https://asq.org/-/media/Images/gift/e1303-Executive-Guide-to-Understanding-and-Implementing-Lean-Six-Sigma.pdf"
+                  target="_blank"
+                  >ASQ Executive Guide</a
+                >.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2>Important distinction</h2>
+
+              <div class="grid">
+                <div class="mini">
+                  <b>Defect</b>
+                  <p>One failure against a requirement.</p>
+                </div>
+
+                <div class="mini">
+                  <b>Defective</b>
+                  <p>A unit with one or more defects.</p>
+                </div>
+
+                <div class="mini">
+                  <b>Opportunity</b>
+                  <p>A possible place where a defect can occur.</p>
+                </div>
+
+                <div class="mini">
+                  <b>DPMO</b>
+                  <p>Defects normalised per million opportunities.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="tools" class="section">
+            <div class="card">
+              <h2>Six Sigma Toolbelt — What belongs where?</h2>
+
+              <table>
+                <tr>
+                  <th>Phase</th>
+                  <th>Core tools</th>
+                  <th>Managerial purpose</th>
+                </tr>
+
+                <tr>
+                  <td>Define</td>
+                  <td>
+                    VOC, CTQ, SIPOC, Project Charter, Stakeholder analysis
+                  </td>
+                  <td>Frame the right problem and customer requirement.</td>
+                </tr>
+
+                <tr>
+                  <td>Measure</td>
+                  <td>
+                    Process map, operational definition, MSA/Gage R&R,
+                    histogram, box plot, capability, DPU/DPMO
+                  </td>
+                  <td>Build a trustworthy baseline.</td>
+                </tr>
+
+                <tr>
+                  <td>Analyze</td>
+                  <td>
+                    Pareto, Fishbone, 5 Whys, correlation, regression, t-test,
+                    proportion test, ANOVA, FMEA
+                  </td>
+                  <td>Identify and validate critical Xs.</td>
+                </tr>
+
+                <tr>
+                  <td>Improve</td>
+                  <td>
+                    DOE, pilot, Kaizen, Poka-Yoke, FMEA, solution selection
+                  </td>
+                  <td>Test and optimise interventions.</td>
+                </tr>
+
+                <tr>
+                  <td>Control</td>
+                  <td>
+                    SPC, control charts, control plan, SOP, reaction plan,
+                    dashboard
+                  </td>
+                  <td>Sustain the improvement.</td>
+                </tr>
+              </table>
+
+              <p class="muted">
+                ASQ's DMAIC guidance similarly maps VOC and chartering to
+                Define, baseline/capability to Measure, root-cause analysis to
+                Analyze, DOE/Kaizen to Improve, and control plans/SPC/Poka-Yoke
+                to Control.
+                <a
+                  href="https://asq.org/quality-resources/dmaic"
+                  target="_blank"
+                  >ASQ DMAIC reference</a
+                >.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2>Statistics — the manager's evidence chain</h2>
+
+              <div
+                class="phaseflow"
+                style="grid-template-columns: repeat(4, 1fr)"
+              >
+                <div class="phase">
+                  <strong>DESCRIBE</strong><span>Mean, SD, histogram</span>
+                </div>
+
+                <div class="phase">
+                  <strong>COMPARE</strong><span>t-test, proportion, ANOVA</span>
+                </div>
+
+                <div class="phase">
+                  <strong>RELATE</strong><span>Correlation, regression</span>
+                </div>
+
+                <div class="phase">
+                  <strong>CONTROL</strong><span>SPC / control charts</span>
+                </div>
+              </div>
+
+              <p>
+                <b>Key principle:</b> a statistical relationship can identify a
+                useful signal, but correlation by itself does not establish
+                causation.
+              </p>
+            </div>
+
+            <div class="tool-grid">
+              <div class="infographic">
+                <h3>Pareto Analysis — find the vital few</h3>
+
+                <p class="muted">
+                  Illustrative technical-service delay data. The bars rank
+                  causes; the cumulative line shows how quickly the major
+                  contributors explain the problem.
+                </p>
+
+                <div class="svgbox">
+                  <svg
+                    viewBox="0 0 760 390"
+                    role="img"
+                    aria-label="Pareto chart of technical service delay causes"
+                  >
+                    <line x1="70" y1="320" x2="700" y2="320" stroke="#222" />
+                    <line x1="70" y1="45" x2="70" y2="320" stroke="#222" />
+
+                    <text x="18" y="52" font-size="12">Minutes</text>
+                    <text x="676" y="52" font-size="12">%</text>
+
+                    <g font-size="11" text-anchor="middle">
+                      <text x="135" y="345">Data wait</text>
+                      <text x="260" y="345">Approval</text>
+                      <text x="385" y="345">Travel</text>
+                      <text x="510" y="345">Scheduling</text>
+                      <text x="635" y="345">Other</text>
+                    </g>
+
+                    <g class="pareto-bars">
+                      <rect
+                        x="100"
+                        y="95"
+                        width="70"
+                        height="225"
+                        fill="#111"
+                      />
+                      <rect
+                        x="225"
+                        y="145"
+                        width="70"
+                        height="175"
+                        fill="#333"
+                      />
+                      <rect
+                        x="350"
+                        y="190"
+                        width="70"
+                        height="130"
+                        fill="#555"
+                      />
+                      <rect
+                        x="475"
+                        y="245"
+                        width="70"
+                        height="75"
+                        fill="#777"
+                      />
+                      <rect
+                        x="600"
+                        y="275"
+                        width="70"
+                        height="45"
+                        fill="#999"
+                      />
+                    </g>
+
+                    <g fill="#111" font-size="11" text-anchor="middle">
+                      <text x="135" y="87">45%</text>
+                      <text x="260" y="137">35%</text>
+                      <text x="385" y="182">26%</text>
+                      <text x="510" y="237">15%</text>
+                      <text x="635" y="267">9%</text>
+                    </g>
+
+                    <polyline
+                      points="135,224 260,134 385,88 510,63 635,45"
+                      fill="none"
+                      stroke="#2563eb"
+                      stroke-width="4"
+                    />
+                    <g fill="#2563eb">
+                      <circle cx="135" cy="224" r="5" />
+                      <circle cx="260" cy="134" r="5" />
+                      <circle cx="385" cy="88" r="5" />
+                      <circle cx="510" cy="63" r="5" />
+                      <circle cx="635" cy="45" r="5" />
+                    </g>
+
+                    <g fill="#2563eb" font-size="11" text-anchor="middle">
+                      <text x="135" y="214">36%</text>
+                      <text x="260" y="124">64%</text>
+                      <text x="385" y="78">85%</text>
+                      <text x="510" y="53">94%</text>
+                      <text x="635" y="35">100%</text>
+                    </g>
+
+                    <text x="400" y="378" text-anchor="middle" font-size="12">
+                      Delay category
+                    </text>
+                  </svg>
+                </div>
+                <div class="detail">
+                  <b>Managerial reading:</b> start with the largest
+                  contributors. Pareto prioritises where to investigate; it does
+                  not by itself prove root cause.
+                </div>
+              </div>
+
+              <div class="infographic">
+                <h3>Fishbone — convert symptoms into cause categories</h3>
+
+                <p class="muted">
+                  Use the 6M structure to widen the search before statistical
+                  validation narrows it to critical Xs.
+                </p>
+
+                <div class="svgbox">
+                  <svg
+                    viewBox="0 0 760 390"
+                    role="img"
+                    aria-label="Six M fishbone diagram for technical service response time"
+                  >
+                    <line
+                      x1="80"
+                      y1="195"
+                      x2="650"
+                      y2="195"
+                      stroke="#111"
+                      stroke-width="5"
+                    />
+                    <polygon points="650,195 625,180 625,210" fill="#111" />
+                    <rect
+                      x="650"
+                      y="155"
+                      width="95"
+                      height="80"
+                      rx="12"
+                      fill="#f1f3f5"
+                      stroke="#111"
+                    />
+                    <text
+                      x="697"
+                      y="182"
+                      text-anchor="middle"
+                      font-size="13"
+                      font-weight="700"
+                    >
+                      Y
+                    </text>
+                    <text x="697" y="201" text-anchor="middle" font-size="11">
+                      Response
+                    </text>
+                    <text x="697" y="217" text-anchor="middle" font-size="11">
+                      time
+                    </text>
+
+                    <g stroke="#555" stroke-width="3">
+                      <line x1="210" y1="195" x2="145" y2="105" />
+                      <line x1="330" y1="195" x2="265" y2="105" />
+                      <line x1="450" y1="195" x2="385" y2="105" />
+                      <line x1="210" y1="195" x2="145" y2="285" />
+                      <line x1="330" y1="195" x2="265" y2="285" />
+                      <line x1="450" y1="195" x2="385" y2="285" />
+                    </g>
+
+                    <g font-size="12" font-weight="700">
+                      <text x="110" y="90">MAN / PEOPLE</text>
+                      <text x="230" y="90">METHOD</text>
+                      <text x="355" y="90">MACHINE / IT</text>
+                      <text x="105" y="310">MATERIAL / DATA</text>
+                      <text x="235" y="310">MEASUREMENT</text>
+                      <text x="360" y="310">MOTHER NATURE</text>
+                    </g>
+
+                    <g font-size="10" fill="#555">
+                      <text x="110" y="112">skills • workload</text>
+                      <text x="230" y="112">handoffs • approvals</text>
+                      <text x="355" y="112">CRM • routing</text>
+                      <text x="105" y="332">missing fields • samples</text>
+                      <text x="235" y="332">timestamps • SLA</text>
+                      <text x="360" y="332">travel • site access</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="detail">
+                  <b>Next step:</b> turn plausible causes into measurable
+                  hypotheses, then use data, tests and process evidence to
+                  validate them.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="case" class="section">
+            <div class="card">
+              <h2>Managerial Example — Technical-Service Response Time</h2>
+
+              <p class="muted">
+                Anonymised specialty-lubricant / textile-industry example.
+                Replace illustrative numbers with actual anonymised data before
+                submission.
+              </p>
+
+              <div class="phaseflow" id="caseflow">
+                <div class="phase active">
+                  <strong>DEFINE</strong><span>Response time</span>
+                </div>
+
+                <div class="phase">
+                  <strong>MEASURE</strong><span>Time-stamp stages</span>
+                </div>
+
+                <div class="phase">
+                  <strong>ANALYZE</strong><span>Find delay drivers</span>
+                </div>
+
+                <div class="phase">
+                  <strong>IMPROVE</strong><span>Poka-Yoke + pilot</span>
+                </div>
+
+                <div class="phase">
+                  <strong>CONTROL</strong><span>SPC + SLA</span>
+                </div>
+              </div>
+
+              <div class="detail">
+                <b>Managerial shift:</b> “How do we make people work faster?” →
+                “Which process variables are actually causing the delay?”
+              </div>
+
+              <div class="photo">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/b/bb/India_textile_fashion_industry_workers.jpg"
+                  alt="Workers in an Indian textile factory"
+                />
+
+                <figcaption>
+                  <b>Indian textile context:</b> use this visual to connect the
+                  DMAIC case to the user's textile-industry environment. Photo:
+                  Fabrics for Freedom, Wikimedia Commons, CC BY 2.0.
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:India_textile_fashion_industry_workers.jpg"
+                    target="_blank"
+                    >Source & licence</a
+                  >.
+                </figcaption>
+              </div>
+
+              <div class="timeline">
+                <div class="row">
+                  <div class="tag">DEFINE</div>
+                  <div>
+                    Y = request-to-report time; CTQ = customer-acceptable
+                    response time; scope from request logged to report issued.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">MEASURE</div>
+                  <div>
+                    Capture waiting, data collection, travel, analysis, approval
+                    and report-preparation time.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">ANALYZE</div>
+                  <div>
+                    Pareto the delay stages; use Fishbone/5 Whys; validate
+                    incomplete data, handoffs, scheduling or approvals rather
+                    than assuming them.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">IMPROVE</div>
+                  <div>
+                    Mandatory digital request fields, standard checklist, report
+                    template and routing decision tree; pilot before scaling.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">CONTROL</div>
+                  <div>
+                    Dashboard, I-MR where appropriate, SLA, SOP and reaction
+                    plan.
+                  </div>
+                </div>
+              </div>
+
+              <div class="infographic">
+                <h3>
+                  Klüber / specialty-lubricants case — DMAIC in one screen
+                </h3>
+
+                <p class="muted">
+                  Anonymised managerial example based on the assignment
+                  narrative. The purpose is to show how the framework changes
+                  the decision question, not to disclose customer data.
+                </p>
+
+                <div class="case-kpi">
+                  <div class="mini">
+                    <b>Y / CTQ</b
+                    ><span class="muted">Request-to-report response time</span>
+                  </div>
+
+                  <div class="mini">
+                    <b>BIG QUESTION</b
+                    ><span class="muted"
+                      >Where is time actually being lost?</span
+                    >
+                  </div>
+
+                  <div class="mini">
+                    <b>DECISION</b
+                    ><span class="muted"
+                      >Fix the validated bottleneck, then control it</span
+                    >
+                  </div>
+                </div>
+
+                <div class="svgbox" style="margin-top: 12px">
+                  <svg
+                    viewBox="0 0 920 260"
+                    role="img"
+                    aria-label="DMAIC technical service case process map"
+                  >
+                    <g font-family="system-ui">
+                      <rect
+                        x="20"
+                        y="65"
+                        width="155"
+                        height="105"
+                        rx="14"
+                        fill="#f1f3f5"
+                        stroke="#222"
+                      />
+                      <text
+                        x="97"
+                        y="92"
+                        text-anchor="middle"
+                        font-weight="800"
+                        font-size="15"
+                      >
+                        REQUEST
+                      </text>
+                      <text x="97" y="116" text-anchor="middle" font-size="11">
+                        Customer / sales
+                      </text>
+                      <text x="97" y="135" text-anchor="middle" font-size="11">
+                        need logged
+                      </text>
+
+                      <rect
+                        x="205"
+                        y="65"
+                        width="155"
+                        height="105"
+                        rx="14"
+                        fill="#f1f3f5"
+                        stroke="#222"
+                      />
+                      <text
+                        x="282"
+                        y="92"
+                        text-anchor="middle"
+                        font-weight="800"
+                        font-size="15"
+                      >
+                        DATA / SAMPLE
+                      </text>
+                      <text x="282" y="116" text-anchor="middle" font-size="11">
+                        information
+                      </text>
+                      <text x="282" y="135" text-anchor="middle" font-size="11">
+                        collection
+                      </text>
+
+                      <rect
+                        x="390"
+                        y="65"
+                        width="155"
+                        height="105"
+                        rx="14"
+                        fill="#f1f3f5"
+                        stroke="#222"
+                      />
+                      <text
+                        x="467"
+                        y="92"
+                        text-anchor="middle"
+                        font-weight="800"
+                        font-size="15"
+                      >
+                        ANALYSIS
+                      </text>
+                      <text x="467" y="116" text-anchor="middle" font-size="11">
+                        technical
+                      </text>
+                      <text x="467" y="135" text-anchor="middle" font-size="11">
+                        interpretation
+                      </text>
+
+                      <rect
+                        x="575"
+                        y="65"
+                        width="155"
+                        height="105"
+                        rx="14"
+                        fill="#f1f3f5"
+                        stroke="#222"
+                      />
+                      <text
+                        x="652"
+                        y="92"
+                        text-anchor="middle"
+                        font-weight="800"
+                        font-size="15"
+                      >
+                        APPROVAL
+                      </text>
+                      <text x="652" y="116" text-anchor="middle" font-size="11">
+                        review /
+                      </text>
+                      <text x="652" y="135" text-anchor="middle" font-size="11">
+                        report release
+                      </text>
+
+                      <rect
+                        x="760"
+                        y="65"
+                        width="140"
+                        height="105"
+                        rx="14"
+                        fill="#111"
+                      />
+                      <text
+                        x="830"
+                        y="92"
+                        text-anchor="middle"
+                        fill="#fff"
+                        font-weight="800"
+                        font-size="15"
+                      >
+                        CUSTOMER
+                      </text>
+                      <text
+                        x="830"
+                        y="116"
+                        text-anchor="middle"
+                        fill="#fff"
+                        font-size="11"
+                      >
+                        response
+                      </text>
+                      <text
+                        x="830"
+                        y="135"
+                        text-anchor="middle"
+                        fill="#fff"
+                        font-size="11"
+                      >
+                        delivered
+                      </text>
+
+                      <g stroke="#2563eb" stroke-width="3" fill="none">
+                        <path d="M175 117 H205" />
+                        <path d="M360 117 H390" />
+                        <path d="M545 117 H575" />
+                        <path d="M730 117 H760" />
+                      </g>
+
+                      <g fill="#2563eb">
+                        <polygon points="205,117 194,110 194,124" />
+                        <polygon points="390,117 379,110 379,124" />
+                        <polygon points="575,117 564,110 564,124" />
+                        <polygon points="760,117 749,110 749,124" />
+                      </g>
+
+                      <rect
+                        x="230"
+                        y="205"
+                        width="470"
+                        height="34"
+                        rx="17"
+                        fill="#fff"
+                        stroke="#2563eb"
+                        stroke-width="2"
+                      />
+                      <text
+                        x="465"
+                        y="227"
+                        text-anchor="middle"
+                        font-size="12"
+                        font-weight="700"
+                      >
+                        DMAIC target: reduce waiting + variation, not simply
+                        “work faster”
+                      </text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="detail">
+                  <b>What would change?</b> Timestamp every stage → Pareto
+                  waiting → Fishbone plausible causes → validate critical Xs →
+                  pilot standard work / digital routing → control with SLA +
+                  dashboard + reaction plan.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="framework" class="section">
+            <div class="card">
+              <h2>Why DMAIC vs the other frameworks?</h2>
+
+              <table>
+                <tr>
+                  <th>Framework</th>
+                  <th>Best question</th>
+                  <th>Best use</th>
+                  <th>What it does not provide</th>
+                </tr>
+
+                <tr>
+                  <td><b>DMAIC</b></td>
+                  <td>Why is performance off and how do we improve it?</td>
+                  <td>Recurring measurable process problems</td>
+                  <td>Not a universal management theory</td>
+                </tr>
+
+                <tr>
+                  <td>Balanced Scorecard</td>
+                  <td>Are we executing strategy?</td>
+                  <td>Enterprise performance management</td>
+                  <td>Does not provide a full root-cause/improvement loop</td>
+                </tr>
+
+                <tr>
+                  <td>Maslow</td>
+                  <td>What may motivate people?</td>
+                  <td>Understanding motivation</td>
+                  <td>Not a process-improvement methodology</td>
+                </tr>
+
+                <tr>
+                  <td>Technology Adoption Lifecycle</td>
+                  <td>Who adopts and how does adoption progress?</td>
+                  <td>Technology rollout/adoption</td>
+                  <td>Does not diagnose process variation</td>
+                </tr>
+              </table>
+
+              <div class="detail" style="margin-top: 12px">
+                <b>Thesis:</b> the frameworks are complementary. The Scorecard
+                can flag the gap; DMAIC diagnoses and improves it; motivation
+                and adoption lenses help with people and technology.
+              </div>
+            </div>
+          </section>
+
+          <section id="ai" class="section">
+            <div class="card">
+              <h2>AI + DMAIC — the key managerial argument</h2>
+
+              <div class="phaseflow">
+                <div class="phase">
+                  <strong>DEFINE</strong><span>Validate problem</span>
+                </div>
+
+                <div class="phase">
+                  <strong>MEASURE</strong><span>Validate data</span>
+                </div>
+
+                <div class="phase">
+                  <strong>ANALYZE</strong><span>Find patterns</span>
+                </div>
+
+                <div class="phase">
+                  <strong>AI-IMPROVE</strong><span>Predict / optimise</span>
+                </div>
+
+                <div class="phase">
+                  <strong>CONTROL</strong><span>Monitor drift</span>
+                </div>
+              </div>
+
+              <div class="detail">
+                <b
+                  >Bad problem → Bad data → AI model → sophisticated wrong
+                  answer.</b
+                ><br />
+
+                DMAIC acts as governance around AI: define the right problem,
+                measure trustworthy data, validate drivers, pilot the
+                intervention, and control both process and model performance.
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Example: “95% accurate” predictive-maintenance model</h2>
+
+              <div class="grid">
+                <div class="mini">
+                  <b>Ask first</b
+                  ><span class="muted"
+                    >What business problem is being solved?</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Measure</b
+                  ><span class="muted">Are failures labelled reliably?</span>
+                </div>
+
+                <div class="mini">
+                  <b>Analyze</b
+                  ><span class="muted"
+                    >How does the model perform on rare failures?</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Improve</b
+                  ><span class="muted"
+                    >What are false-positive and false-negative costs?</span
+                  >
+                </div>
+
+                <div class="mini">
+                  <b>Control</b
+                  ><span class="muted"
+                    >How will model drift and process performance be
+                    monitored?</span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="calculator" class="section">
+            <div class="card">
+              <h2>Interactive Six Sigma Calculator</h2>
+
+              <div class="formgrid">
+                <div class="field">
+                  <label>Defects</label
+                  ><input id="d" type="number" value="10" />
+                </div>
+
+                <div class="field">
+                  <label>Units</label><input id="u" type="number" value="100" />
+                </div>
+
+                <div class="field">
+                  <label>Opportunities / unit</label
+                  ><input id="o" type="number" value="5" />
+                </div>
+
+                <div class="field">
+                  <label>USL</label><input id="usl" type="number" value="110" />
+                </div>
+
+                <div class="field">
+                  <label>LSL</label><input id="lsl" type="number" value="90" />
+                </div>
+
+                <div class="field">
+                  <label>Mean</label><input id="m" type="number" value="106" />
+                </div>
+
+                <div class="field">
+                  <label>SD</label><input id="sd" type="number" value="2" />
+                </div>
+              </div>
+
+              <button class="action" id="calc">Calculate</button>
+
+              <div id="cout" class="out"></div>
+            </div>
+
+            <div class="card">
+              <h2>Formula sheet</h2>
+
+              <div class="grid">
+                <div class="formula">DPU = defects / units</div>
+
+                <div class="formula">
+                  DPO = defects / (units × opportunities)
+                </div>
+
+                <div class="formula">DPMO = DPO × 1,000,000</div>
+
+                <div class="formula">Cp = (USL−LSL) / 6σ</div>
+
+                <div class="formula">Cpu = (USL−μ) / 3σ</div>
+
+                <div class="formula">Cpl = (μ−LSL) / 3σ</div>
+
+                <div class="formula">Cpk = min(Cpu,Cpl)</div>
+
+                <div class="formula">
+                  FTY = good units / units entering step
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="quiz" class="section">
+            <div class="card">
+              <h2>Self-check — Can you think like a Six Sigma manager?</h2>
+
+              <div id="quizbox"></div>
+
+              <button class="action" id="score">Score Quiz</button>
+
+              <div class="out" id="scoreout"></div>
+            </div>
+          </section>
+
+          <section id="visuals" class="section">
+            <div class="card">
+              <h2>
+                Recommended Pictures & Visuals to Make the Experience Lucrative
+              </h2>
+
+              <p class="muted">
+                Use visuals as evidence and storytelling devices, not
+                decoration. Keep one dominant visual per section. The final
+                version deliberately replaces the Motorola-report picture with
+                Indian context and an interactive normal-distribution chart.
+              </p>
+
+              <div class="grid">
+                <div class="visual">
+                  <b>1. Indian process-excellence hook</b>
+                  <p class="muted">
+                    Mumbai Dabbawala photo to introduce standard work, handoffs
+                    and reliable delivery before statistics.
+                  </p>
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:Dabbawala,_Mumbai,_India_(52822285094).jpg"
+                    target="_blank"
+                    >Dabbawala source & licence</a
+                  >
+                </div>
+
+                <div class="visual">
+                  <b>2. Indian textile context</b>
+                  <p class="muted">
+                    Indian textile-factory image for the managerial case and
+                    process-improvement context.
+                  </p>
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:India_textile_fashion_industry_workers.jpg"
+                    target="_blank"
+                    >Textile image source & licence</a
+                  >
+                </div>
+
+                <div class="visual">
+                  <b>3. Normal distribution</b>
+                  <p class="muted">
+                    Interactive bell curve showing mean, standard deviation and
+                    the 68–95–99.7 rule.
+                  </p>
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:The_Normal_Distribution.svg"
+                    target="_blank"
+                    >Reusable normal-distribution reference</a
+                  >
+                </div>
+
+                <div class="visual">
+                  <b>4. DPMO ladder</b>
+                  <p class="muted">
+                    Animated 690,000 → 3.4 DPMO staircase. Click each level to
+                    explain business meaning.
+                  </p>
+                </div>
+
+                <div class="visual">
+                  <b>5. Fishbone</b>
+                  <p class="muted">
+                    Interactive 6M Fishbone: Man, Machine, Method, Material,
+                    Measurement, Mother Nature/Environment.
+                  </p>
+                </div>
+
+                <div class="visual">
+                  <b>6. Pareto</b>
+                  <p class="muted">
+                    Interactive bar chart with cumulative percentage line.
+                  </p>
+                </div>
+
+                <div class="visual">
+                  <b>7. Control chart</b>
+                  <p class="muted">
+                    Animated process points with CL/UCL/LCL and special-cause
+                    signals.
+                  </p>
+                </div>
+
+                <div class="visual">
+                  <b>8. AI layer</b>
+                  <p class="muted">
+                    A transparent AI “copilot” visual: human decision in the
+                    centre, AI accelerators around it.
+                  </p>
+                </div>
+
+                <div class="visual">
+                  <b>9. Klüber case</b>
+                  <p class="muted">
+                    Use a generic textile machine/lubrication-service photo or
+                    your own authorised site image; avoid confidential customer
+                    information.
+                  </p>
+                </div>
+
+                <div class="visual">
+                  <b>10. Before vs After</b>
+                  <p class="muted">
+                    Split-screen: urgency/opinion →
+                    evidence/baseline/validation/control.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Suggested visual story for your MBA presentation</h2>
+
+              <div class="timeline">
+                <div class="row">
+                  <div class="tag">Slide 1</div>
+                  <div>
+                    Hero visual: “From defects to decisions” with a
+                    factory/process image.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 2</div>
+                  <div>
+                    Six Sigma origin + Indian Dabbawala visual as the relatable
+                    process-excellence hook.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 3</div>
+                  <div>
+                    Normal distribution + 68–95–99.7 rule + DPMO ladder to make
+                    variation intuitive.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 4</div>
+                  <div>Large interactive DMAIC wheel.</div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 5</div>
+                  <div>
+                    DMAIC tool map: VOC → data → root cause → DOE/Poka-Yoke →
+                    SPC.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 6</div>
+                  <div>
+                    Klüber technical-service process map with waiting-time
+                    bottlenecks highlighted.
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 7</div>
+                  <div>AI + DMAIC architecture.</div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 8</div>
+                  <div>Live calculator / Pareto / SPC demo.</div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 9</div>
+                  <div>Framework comparison as a 2×2 or decision matrix.</div>
+                </div>
+
+                <div class="row">
+                  <div class="tag">Slide 10</div>
+                  <div>
+                    Final visual: “Measure → Learn → Improve → Control” with
+                    managerial takeaway.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <h3 style="color: white">The Manager's Toolkit</h3>
+
+        <p>
+          Balanced Scorecard • Maslow's Hierarchy of Needs • Technology Adoption
+          Lifecycle
+        </p>
+
+        <p class="small">
+          Prepared as a self-contained HTML app for the IIM Sirmaur Executive
+          MBA Group Activity. Replace any remaining bracketed group-specific
+          fields before submission.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      function diagnose() {
+        const p = document.getElementById("problem").value,
+          box = document.getElementById("diagResult");
+
+        const data = {
+          performance: [
+            "Balanced Scorecard",
+
+            "Ask: Which combination of financial, stakeholder, process and learning measures best represents the strategic objective?",
+          ],
+
+          people: [
+            "Maslow's Hierarchy of Needs",
+
+            "Ask: Which unmet need—physiological, safety, belonging, esteem or growth—is most likely driving the behaviour?",
+          ],
+
+          adoption: [
+            "Technology Adoption Lifecycle",
+
+            "Ask: Which adopter segment are we trying to reach, and what proof, reliability, support or value does that group require?",
+          ],
+
+          change: [
+            "Use all three",
+
+            "Start with the Balanced Scorecard to define outcomes, use Maslow to diagnose people barriers, then use the Technology Adoption Lifecycle to design the rollout.",
+          ],
+        };
+
+        if (!data[p]) {
+          box.style.display = "none";
+
+          return;
+        }
+
+        box.style.display = "block";
+
+        box.innerHTML = "<b>" + data[p][0] + "</b><br>" + data[p][1];
+      }
+
+      function gradeQuiz() {
+        const answers = {
+          q1: "b",
+
+          q2: "c",
+
+          q3: "b",
+
+          q4: "a",
+
+          q5: "b",
+
+          q6: "a",
+
+          q7: "b",
+
+          q8: "a",
+
+          q9: "b",
+        };
+
+        let score = 0;
+
+        Object.keys(answers).forEach((q) => {
+          const picked = document.querySelector(
+            'input[name="' + q + '"]:checked',
+          );
+
+          if (picked && picked.value === answers[q]) score++;
+        });
+
+        document.getElementById("quizScore").textContent =
+          "Score: " + score + "/9";
+
+        const e = document.getElementById("quizExplain");
+
+        e.style.display = "block";
+
+        e.innerHTML =
+          "<b>Answer logic:</b> The Balanced Scorecard balances performance measures; Maslow is used as a needs-based diagnostic; and the Technology Adoption Lifecycle explains why different adopter groups require different approaches, especially across the chasm to the early majority.";
+      }
+    </script>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      const sections = [...document.querySelectorAll(".sixsigma-app .section")];
+
+      document.querySelectorAll("#nav button").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll("#nav button")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          sections.forEach((s) =>
+            s.classList.toggle("active", s.id === b.dataset.s),
+          );
+          // window.scrollTo({ top: 0, behavior: "smooth" });
+        }),
+      );
+
+      const dmaic = {
+        Define: {
+          q: "What exactly is wrong — and why does it matter?",
+          t: "VOC → CTQ/Y → charter → scope → goal → business case.",
+          o: "Problem statement, CTQ/Y, scope and measurable goal.",
+          tools: "VOC, CTQ, SIPOC, project charter, stakeholder analysis",
+          ai: "AI can summarise customer complaints and cluster VOC themes, but the manager must validate the CTQ.",
+        },
+
+        Measure: {
+          q: "How large is the problem — and can we trust the measurement?",
+          t: "Operational definition → data plan → MSA → baseline.",
+          o: "Trustworthy baseline, distribution, capability and defect measure.",
+          tools:
+            "Process map, MSA/Gage R&R, histogram, box plot, DPU/DPMO, Cp/Cpk",
+          ai: "AI can accelerate anomaly detection and descriptive analysis, but should not silently alter raw data.",
+        },
+
+        Analyze: {
+          q: "Which Xs actually drive Y?",
+          t: "Candidate causes → evidence → statistical validation.",
+          o: "Validated critical Xs.",
+          tools:
+            "Pareto, Fishbone, 5 Whys, correlation, regression, t-test, ANOVA, FMEA",
+          ai: "AI can rank patterns and candidate causes; correlation or prediction is not automatically causation.",
+        },
+
+        Improve: {
+          q: "What intervention addresses the validated Xs?",
+          t: "Solution design → risk assessment → pilot → optimise.",
+          o: "Tested solution and implementation plan.",
+          tools: "DOE, pilot, Kaizen, FMEA, Poka-Yoke, benefit/risk analysis",
+          ai: "AI can simulate scenarios, optimise parameters and support solution selection.",
+        },
+
+        Control: {
+          q: "How will the gain survive?",
+          t: "SPC → SOP → control plan → reaction plan → ownership.",
+          o: "Sustained process performance.",
+          tools: "I-MR/Xbar-R/p/np/c/u charts, SOP, dashboard, reaction plan",
+          ai: "AI can detect drift and provide early warnings; the process still needs a defined human reaction plan.",
+        },
+      };
+
+      function renderD(p) {
+        const d = dmaic[p];
+
+        document
+          .querySelectorAll(".phase")
+          .forEach((x) => x.classList.toggle("active", x.dataset.p === p));
+
+        document.getElementById("dmaicDetail").innerHTML =
+          `<h2>${p}</h2><div class="question"><b>${d.q}</b></div><div class="reveal"><div class="mini"><b>FLOW</b>${d.t}</div><div class="mini"><b>OUTPUT</b>${d.o}</div><div class="mini"><b>TOOLS</b>${d.tools}</div><div class="mini"><b>AI ACCELERATOR</b>${d.ai}</div></div>`;
+      }
+
+      document
+        .querySelectorAll("#phaseflow .phase")
+        .forEach((x) =>
+          x.addEventListener("click", () => renderD(x.dataset.p)),
+        );
+
+      renderD("Define");
+
+      $("bdcalc").addEventListener("click", () => {
+        const d = +$("bd").value,
+          u = +$("bu").value,
+          o = +$("bo").value;
+
+        if (d < 0 || u <= 0 || o <= 0) {
+          $("bdout").textContent = "Check inputs.";
+          return;
+        }
+
+        const dpmo = (d / (u * o)) * 1e6;
+
+        $("bdout").innerHTML =
+          `<div class="metric">${dpmo.toLocaleString(undefined, { maximumFractionDigits: 2 })} DPMO</div><p>Meaning: ${d} observed defects are being normalised across ${u * o} total defect opportunities.</p>`;
+      });
+
+      $("calc").addEventListener("click", () => {
+        const d = +$("d").value,
+          u = +$("u").value,
+          o = +$("o").value,
+          us = +$("usl").value,
+          ls = +$("lsl").value,
+          m = +$("m").value,
+          s = +$("sd").value;
+
+        if (u <= 0 || o <= 0 || s <= 0 || us <= ls) {
+          $("cout").textContent =
+            "Check inputs: units/opportunities/SD must be positive and USL must exceed LSL.";
+          return;
+        }
+
+        const dpu = d / u,
+          dpo = d / (u * o),
+          dpmo = dpo * 1e6,
+          cp = (us - ls) / (6 * s),
+          cpu = (us - m) / (3 * s),
+          cpl = (m - ls) / (3 * s),
+          cpk = Math.min(cpu, cpl);
+
+        $("cout").innerHTML =
+          `<div class="grid"><div><span class="muted">DPU</span><div class="metric">${dpu.toFixed(4)}</div></div><div><span class="muted">DPMO</span><div class="metric">${Math.round(dpmo).toLocaleString()}</div></div><div><span class="muted">Cp</span><div class="metric">${cp.toFixed(3)}</div></div><div><span class="muted">Cpu</span><div class="metric">${cpu.toFixed(3)}</div></div><div><span class="muted">Cpl</span><div class="metric">${cpl.toFixed(3)}</div></div><div><span class="muted">Cpk</span><div class="metric">${cpk.toFixed(3)}</div></div></div><p><b>Interpretation:</b> Cpk reflects both process spread and centering. A stable process can still be incapable.</p>`;
+      });
+
+      function drawNormal(showBands = true) {
+        const c = document.getElementById("normalChart");
+        if (!c) return;
+
+        const ctx = c.getContext("2d"),
+          dpr = window.devicePixelRatio || 1,
+          W = c.clientWidth || 1100,
+          H = 390;
+
+        c.width = W * dpr;
+        c.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        const pad = { l: 48, r: 24, t: 24, b: 44 },
+          x0 = pad.l,
+          x1 = W - pad.r,
+          y0 = H - pad.b,
+          yTop = pad.t;
+
+        const min = -4,
+          max = 4,
+          mapX = (x) => x0 + ((x - min) / (max - min)) * (x1 - x0);
+
+        const pdf = (x) => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+
+        const scaleY = 205;
+
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y0);
+        ctx.stroke();
+
+        function area(a, b, fill) {
+          ctx.beginPath();
+          ctx.moveTo(mapX(a), y0);
+          for (let i = 0; i <= 160; i++) {
+            const x = a + ((b - a) * i) / 160;
+            ctx.lineTo(mapX(x), y0 - pdf(x) * scaleY);
+          }
+          ctx.lineTo(mapX(b), y0);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+
+        if (showBands) {
+          area(-3, 3, "rgba(17,17,17,.08)");
+          area(-2, 2, "rgba(174,181,189,.20)");
+          area(-1, 1, "rgba(59,130,246,.22)");
+        }
+
+        ctx.beginPath();
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 3;
+        for (let i = 0; i <= 320; i++) {
+          const x = min + ((max - min) * i) / 320;
+          const y = y0 - pdf(x) * scaleY;
+          if (i === 0) ctx.moveTo(mapX(x), y);
+          else ctx.lineTo(mapX(x), y);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = "#111";
+        ctx.font = "700 13px system-ui";
+        ctx.textAlign = "center";
+
+        [-3, -2, -1, 0, 1, 2, 3].forEach((v) => {
+          const x = mapX(v);
+          ctx.beginPath();
+          ctx.moveTo(x, y0);
+          ctx.lineTo(x, y0 + 6);
+          ctx.strokeStyle = "#111";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillText(v === 0 ? "μ" : v > 0 ? `+${v}σ` : `${v}σ`, x, y0 + 24);
+        });
+
+        ctx.fillStyle = "#555";
+        ctx.font = "12px system-ui";
+        ctx.fillText("Process output", W / 2, H - 10);
+
+        if (showBands) {
+          ctx.fillStyle = "#2563eb";
+          ctx.font = "700 12px system-ui";
+          ctx.fillText("≈68%", mapX(0), y0 - 110);
+          ctx.fillStyle = "#555";
+          ctx.fillText("≈95%", mapX(0), y0 - 150);
+          ctx.fillStyle = "#222";
+          ctx.fillText("≈99.7%", mapX(0), y0 - 183);
+        }
+      }
+
+      let normalBands = true;
+
+      document.getElementById("normalToggle")?.addEventListener("click", () => {
+        normalBands = !normalBands;
+        drawNormal(normalBands);
+      });
+
+      window.addEventListener("resize", () => drawNormal(normalBands));
+
+      drawNormal(true);
+
+      const ladderMeanings = {
+        1: "1σ: very high variation and a large defect burden.",
+        2: "2σ: improvement is visible, but many opportunities still become defects.",
+        3: "3σ: a common process-improvement baseline; variation is materially lower.",
+        4: "4σ: substantially fewer defects; capability and centring become important managerial concerns.",
+        5: "5σ: very low defect opportunity rate; prevention and control become critical.",
+        6: "6σ: 3.4 DPMO under the traditional convention; an extreme benchmark for process quality.",
+      };
+
+      document.querySelectorAll("#dpmoLadder .step").forEach((el) =>
+        el.addEventListener("click", () => {
+          document
+            .querySelectorAll("#dpmoLadder .step")
+            .forEach((x) => x.classList.remove("active"));
+          el.classList.add("active");
+          $("ladderNote").innerHTML =
+            "<b>" +
+            el.dataset.s +
+            "σ:</b> " +
+            ladderMeanings[el.dataset.s].split(": ")[1];
+        }),
+      );
+
+      const questions = [
+        [
+          "DMAIC stands for?",
+          [
+            "Define, Measure, Analyze, Improve, Control",
+            "Design, Model, Automate, Implement, Check",
+          ],
+          0,
+        ],
+
+        [
+          "Why use DPMO?",
+          [
+            "To normalise defects for different numbers of opportunities",
+            "To make every process look like manufacturing",
+          ],
+          0,
+        ],
+
+        [
+          "A CTQ is normally…",
+          ["A critical customer/output requirement", "Any X in the process"],
+          0,
+        ],
+
+        [
+          "A candidate cause is automatically a root cause.",
+          ["True", "False"],
+          1,
+        ],
+
+        ["Can a stable process be incapable?", ["Yes", "No"], 0],
+
+        ["Correlation proves causation.", ["True", "False"], 1],
+
+        [
+          "DMADV is more appropriate when…",
+          [
+            "Designing a new product/process",
+            "Improving an existing recurring process",
+          ],
+          0,
+        ],
+
+        [
+          "Control is mainly about…",
+          ["Sustaining gains", "Starting the problem statement"],
+          0,
+        ],
+
+        [
+          "A 95% accurate AI model should automatically be deployed.",
+          ["True", "False"],
+          1,
+        ],
+
+        ["Poka-Yoke means…", ["Mistake-proofing", "Forecasting"], 0],
+      ];
+
+      $("quizbox").innerHTML = questions
+        .map(
+          (q, i) =>
+            `<div class="quizq"><b>${i + 1}. ${q[0]}</b>${q[1].map((x, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${x}</label>`).join("")}</div>`,
+        )
+        .join("");
+
+      $("score").addEventListener("click", () => {
+        let score = 0;
+        questions.forEach((q, i) => {
+          const v = document.querySelector(`input[name="q${i}"]:checked`);
+          if (v && +v.value === q[2]) score++;
+        });
+
+        $("scoreout").innerHTML =
+          `<div class="metric">${score}/${questions.length}</div><p>${score >= 8 ? "Excellent — you understand the decision logic." : score >= 6 ? "Good foundation — revisit DPMO, critical Xs and AI governance." : "Review the basics and then repeat the quiz."}</p>`;
+      });
+    </script>
+  </body>
+</html>

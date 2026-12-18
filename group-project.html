@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b3556" />
+    <title>Group Project | TelecomCare AI | Group 04</title>
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      html, body { min-height: 100%; }
+      .app-shell {
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 18px 22px 28px;
+      }
+      .app-intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 auto 14px;
+        color: #1d3557;
+      }
+      .app-intro h1 {
+        margin: 0 0 4px;
+        font-size: clamp(1.35rem, 3vw, 2rem);
+      }
+      .app-intro p {
+        margin: 0;
+        color: #5d6f86;
+        font-size: .9rem;
+      }
+      .app-status {
+        flex: 0 0 auto;
+        border: 1px solid #dbe3ec;
+        border-radius: 999px;
+        padding: 7px 12px;
+        background: #fff;
+        color: #315b4a;
+        font-size: .75rem;
+        font-weight: 700;
+      }
+      .app-frame {
+        display: block;
+        width: 100%;
+        height: min(900px, calc(100vh - 150px));
+        min-height: 720px;
+        border: 1px solid #26364d;
+        border-radius: 14px;
+        background: #0b1220;
+      }
+      @media (max-width: 700px) {
+        .app-shell { padding: 14px 10px 20px; }
+        .app-intro { align-items: flex-start; flex-direction: column; }
+        .app-frame { height: 820px; min-height: 680px; border-radius: 9px; }
+      }
+    </style>
+  </head>
+  <body class="site-page">
+    <div class="site-bar">
+      <div class="brand">
+        <b>Group 04</b><small>IIM Sirmaur · Executive MBA · Batch 03</small>
+      </div>
+      <div class="site-tabs" role="navigation" aria-label="Group navigation">
+        <a href="index.html">Group 04</a>
+        <a href="group-project.html" class="active" aria-current="page">Group Project</a>
+        <a href="assignment-01.html">Assignment 01</a>
+        <a href="assignment-02.html">Assignment 02</a>
+      </div>
+    </div>
+
+    <main class="app-shell">
+      <div class="app-intro">
+        <div>
+          <h1>TelecomCare AI</h1>
+          <p>Bilingual telecom customer support dashboard · React + Vite</p>
+        </div>
+        <span class="app-status">Group Project</span>
+      </div>
+
+      <iframe
+        class="app-frame"
+        src="telecomcare-ai/web/dist/index.html"
+        title="TelecomCare AI React application"
+        loading="eager"
+        allow="clipboard-read; clipboard-write"
+      ></iframe>
+    </main>
+  </body>
+</html>
