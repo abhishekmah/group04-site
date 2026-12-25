@@ -50,6 +50,41 @@
         border-radius: 14px;
         background: #0b1220;
       }
+      .project-heading {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .project-title-row {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 15px;
+      }
+
+      .project-title-row h1 {
+          margin: 0;
+      }
+
+      .project-heading p {
+          margin: 0;
+          font-size: 14px;
+      }
+
+      .publication-link {
+          font-size: 13px;
+          color: #73d5c9;
+          text-decoration: none;
+          border: 1px solid #73d5c9;
+          padding: 6px 12px;
+          border-radius: 20px;
+      }
+
+      .publication-link:hover {
+          background: #73d5c9;
+          color: #172c40;
+      }
       @media (max-width: 700px) {
         .app-shell { padding: 14px 10px 20px; }
         .app-intro { align-items: flex-start; flex-direction: column; }
@@ -72,8 +107,18 @@
 
     <main class="app-shell">
       <div class="app-intro">
-        <div>
+        <div class="project-heading">
+          <div class="project-title-row">
           <h1>TelecomCare AI</h1>
+
+              <a href="https://zenodo.org/records/25633158"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="publication-link">
+                  Also published on Zenodo ↗
+              </a>
+          </div>
+
           <p>Bilingual telecom customer support dashboard · React + Vite</p>
         </div>
         <span class="app-status">Group Project</span>
